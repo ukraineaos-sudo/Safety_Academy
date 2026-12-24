@@ -30,7 +30,7 @@ export default {
   "classroom.boardOpen": "Zoom in on the board",
   "classroom.boardClose": "Close the board",
   "classroom.readProtocol": "Read",
-  "classroom.learning": "Training",
+  "classroom.learning": "Complete the protocol training",
   "classroom.assessment": "Check your knowledge (tests)",
   "classroom.open": "Open",
   "viewer.title": "Document",

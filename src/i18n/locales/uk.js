@@ -30,7 +30,7 @@ export default {
   "classroom.boardOpen": "Наблизити дошку",
   "classroom.boardClose": "Згорнути дошку",
   "classroom.readProtocol": "Прочитати",
-  "classroom.learning": "Навчання",
+  "classroom.learning": "Пройти навчання за протоколом",
   "classroom.assessment": "Перевірити свої знання (тести)",
   "classroom.open": "Відкрити",
   "viewer.title": "Документ",
