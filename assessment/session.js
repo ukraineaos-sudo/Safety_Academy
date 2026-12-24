@@ -9,10 +9,18 @@ export class AssessmentSession {
   constructor(bank){this.bank=bank;this.reset()}
   reset(){
     this.questions=shuffled(this.bank.questions,this.bank.settings.shuffleQuestions).map(q=>({...q,options:shuffled(q.options,this.bank.settings.shuffleOptions)}));
-    this.answers=new Map();this.index=0;this.selected=null;
+    this.answers=new Map();this.index=0;this.selected=null;this.confirmed=false;
   }
   get current(){return this.questions[this.index]}
-  select(id){if(!this.answers.has(this.current.id)&&this.current.options.some(o=>o.id===id)) this.selected=id}
-  confirm(){if(this.selected!==null&&!this.answers.has(this.current.id)) this.answers.set(this.current.id,this.selected)}
-  next(){if(!this.answers.has(this.current.id)) return false;this.index++;this.selected=null;return this.index<this.questions.length}
+  // RU: Выбирает ответ до подтверждения. EN: Selects an answer before confirmation.
+  select(id){if(!this.confirmed&&this.current.options.some(o=>o.id===id)) this.selected=id}
+  // RU: Сохраняет первый ответ для результата. EN: Records the first answer for scoring.
+  confirm(){
+    if(this.selected===null||this.confirmed) return;
+    if(!this.answers.has(this.current.id)) this.answers.set(this.current.id,this.selected);
+    this.confirmed=true;
+  }
+  // RU: Разрешает новую попытку без изменения первого результата. EN: Allows another attempt without changing the first score.
+  retry(){if(!this.confirmed) return;this.selected=null;this.confirmed=false}
+  next(){if(!this.confirmed) return false;this.index++;this.selected=null;this.confirmed=false;return this.index<this.questions.length}
 }

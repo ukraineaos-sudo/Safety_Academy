@@ -16,3 +16,15 @@
 .assessment-intro+.primary{width:100%;margin-top:12px;min-height:50px}
 
 .stat-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.assessment-intro>.primary{width:100%;margin-top:14px;min-height:50px}
+
+/* Answer feedback and review links */
+.answer-feedback{--feedback-accent:#28774b;--feedback-bg:#edf8f0;--feedback-border:#acd4b9;background:var(--feedback-bg);border-color:var(--feedback-border);border-left:5px solid var(--feedback-accent);padding:clamp(14px,3vw,22px)}
+.answer-feedback.is-incorrect{--feedback-accent:#a43d32;--feedback-bg:#fff1ec;--feedback-border:#e3b5a8}
+.feedback-heading{margin:0 0 10px;color:var(--feedback-accent);font-size:1.25rem}
+.feedback-explanation p,.feedback-sources p{margin:6px 0;line-height:1.6}
+.feedback-correct-answer{margin-top:14px;padding:12px;background:#e6f4eb;border:1px solid #b8d9c1;border-radius:8px;color:#24553a}
+.feedback-sources{margin-top:16px;padding-top:12px;border-top:1px solid var(--feedback-border);font-size:.9rem;color:#385367}
+.source-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.source-links a{padding:6px 12px;border:1px solid #94b1c2;border-radius:7px;background:#fff;color:#204b6b;text-decoration:underline;text-underline-offset:3px}
+.actions button:not(.primary){background:#f1f6f9}
+.score-note{font-size:.88rem;color:#526b7d;margin:8px 0}
