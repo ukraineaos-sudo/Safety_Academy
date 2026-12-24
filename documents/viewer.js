@@ -1,5 +1,5 @@
 import {findProtocol} from '../src/data/protocol-registry.js';
-import {translate as t} from '../src/i18n/index.js';
+import {translate as t,setPageTitle} from '../src/i18n/index.js';
 import {createLanguageToggle} from '../src/i18n/language-toggle.js';
 
 const $ = id=>document.getElementById(id);
@@ -17,7 +17,7 @@ const pages=doc?.previews.map((src,n)=>{
 function render() {
   lang.render(); $('back').textContent=t('classroom.panelClose');
   $('title').textContent=protocol ? t('classroom.protocol')+' №'+protocol.order : t('viewer.title');
-  document.title=$('title').textContent+' · PDF';
+  setPageTitle(t('site.pageDocument')+' · '+$('title').textContent+' · PDF');
   if(!doc) { $('error').textContent=t('viewer.unavailable'); return; }
   $('back').href='../corridor.html?protocol='+encodeURIComponent(protocol.id);
   $('description').textContent=t('viewer.description');

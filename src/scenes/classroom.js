@@ -20,7 +20,7 @@ export function createClassroom($) {
     $('classNumber').textContent = `${translate('classroom.protocol')} ${String(protocol?.order ?? 1).padStart(2, '0')}`;
     $('classTitle').textContent = protocol?.title[language] ?? '';
     $('classTitle').title = protocol?.title[language] ?? '';
-    $('classStage').querySelector('.board-sub').textContent = translate('classroom.boardSubtitle');
+    $('classStage').querySelector('.board-sub').textContent = translate('Протоколи безпеки')+' · '+translate('site.LearningModule');
     $('classBoard').setAttribute('aria-label', translate('classroom.boardOpen'));
     content.render(protocol);
   }

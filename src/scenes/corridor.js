@@ -1,4 +1,4 @@
-import { getLanguage, translate } from "../i18n/index.js";
+import { getLanguage, translate, setPageTitle } from "../i18n/index.js";
 import { createCorridorControls } from "./corridor-controls.js";
 import { ASSETS } from "../assets.js";
 import { protocols, isProtocolAvailable } from '../data/protocol-registry.js';
@@ -133,7 +133,7 @@ function renderCorridorText() {
   const labels=controlsElement.querySelectorAll('.progressLabel'); labels[0].textContent=translate('corridor.start'); labels[1].textContent=translate('corridor.end');
   if (!$('loading').hidden && !loadError) $('loading').textContent=translate('corridor.loading');
   if (loadError) $('loading').textContent=translate('corridor.error')+': '+loadError;
-  document.title=translate('Протоколи безпеки')+' — '+translate('corridor.protocols');
+  setPageTitle(translate('site.pageCorridor'));
   if (doors.length) updateStatus();
 }
 // RU: Обновляет открытый каталог, сохраняя выбор и прокрутку.

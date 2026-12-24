@@ -1,4 +1,12 @@
 export default {
+  "site.pageLobby": "Lobby",
+  "site.pageCorridor": "Corridor",
+  "site.pageDocument": "Document",
+  "site.pageLearning": "Learning material",
+  "site.pageAssessment": "Knowledge assessment",
+  "site.LearningModule": "Learning module",
+  "site.Description": "Learning platform for occupational health and industrial safety.",
+
   "player.eyebrow": "LEARNING MATERIAL",
   "player.materialLanguage": "Learning material available in Ukrainian",
   "player.play": "Play",
@@ -112,7 +120,6 @@ export default {
   "classroom.imageAlt": "Institutional training classroom with desks and a presentation screen",
   "classroom.protocol": "PROTOCOL",
   "classroom.caption": "Classroom",
-  "classroom.boardSubtitle": "Safety Protocols · Learning Module",
   "classroom.return": "← Back to corridor",
   "classroom.start": "Start learning →",
   "classroom.panelClose": "← Back to classroom",
@@ -120,7 +127,6 @@ export default {
   "classroom.panelDescription": "Explore the protocol in a structured learning format.",
   "classroom.demoNotice": "This is a demonstration of the learning interface, not an approved safety protocol.",
   "lobby.sceneLabel": "Virtual lobby",
-  "lobby.pageTitle": "Safety Protocols · Lobby",
   "lobby.imageAlt": "Modern white-and-blue lobby with three arched entrances, a reception desk with a cookie jar, and a library",
   "lobby.infoTitle": "Information",
   "lobby.infoAbout": "About the platform",

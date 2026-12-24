@@ -19,5 +19,24 @@ export function getTranslationPairFromUkrainian(value) {
 export function translateFromUkrainian(value) { return getTranslationPairFromUkrainian(value)[language]; }
 // RU: Возвращает текущий язык. EN: Returns the current language.
 export function getLanguage() { return language; }
+// RU: Обновляет заголовок вкладки и поисковые метаданные из словаря.
+// EN: Updates the tab title and search metadata from the dictionary.
+export function setPageTitle(label) {
+  const brand = translate('Протоколи безпеки');
+  const title = label ? brand + ' · ' + label : brand;
+  document.title = title;
+  const description = translate('site.Description');
+  for (const [selector, value] of [
+    ['meta[name="description"]', description],
+    ['meta[property="og:site_name"]', brand],
+    ['meta[property="og:title"]', title],
+    ['meta[property="og:description"]', description],
+    ['meta[name="twitter:title"]', title],
+    ['meta[name="twitter:description"]', description]
+  ]) document.querySelector(selector)?.setAttribute('content', value);
+}
+
 // RU: Сохраняет язык и уведомляет компоненты. EN: Saves the language and notifies components.
-export function setLanguage(value) { if (!dictionaries[value] || value === language) return; language=value; document.documentElement.lang=value; try { localStorage.setItem('academy-language',value); } catch {} window.dispatchEvent(new Event('academy:language')); }
+export function setLanguage(value) { if (!dictionaries[value] || value === language) return; language=value; document.documentElement.lang=value; try { localStorage.setItem('academy-language',value); } catch {} setPageTitle(translate(document.documentElement.dataset.platformPage)); window.dispatchEvent(new Event('academy:language')); }
+
+if (document.documentElement.dataset.platformPage) setPageTitle(translate(document.documentElement.dataset.platformPage));

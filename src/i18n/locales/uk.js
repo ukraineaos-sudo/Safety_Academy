@@ -1,4 +1,12 @@
 export default {
+  "site.pageLobby": "Хол",
+  "site.pageCorridor": "Коридор",
+  "site.pageDocument": "Документ",
+  "site.pageLearning": "Навчальний матеріал",
+  "site.pageAssessment": "Перевірка знань",
+  "site.LearningModule": "навчальний модуль",
+  "site.Description": "Навчальна платформа з охорони праці та виробничої безпеки.",
+
   "player.eyebrow": "НАВЧАЛЬНИЙ МАТЕРІАЛ",
   "player.materialLanguage": "Мова навчального матеріалу: українська",
   "player.play": "Почати",
@@ -112,7 +120,6 @@ export default {
   "classroom.imageAlt": "Інституційна навчальна аудиторія з партами та презентаційним екраном",
   "classroom.protocol": "ПРОТОКОЛ",
   "classroom.caption": "Аудиторія",
-  "classroom.boardSubtitle": "Протоколи безпеки · навчальний модуль",
   "classroom.return": "← Назад у коридор",
   "classroom.start": "Почати навчання →",
   "classroom.panelClose": "← До аудиторії",
@@ -120,7 +127,6 @@ export default {
   "classroom.panelDescription": "Ознайомтеся з протоколом у структурованому навчальному форматі.",
   "classroom.demoNotice": "Це демонстрація навчального інтерфейсу, а не затверджений протокол безпеки.",
   "lobby.sceneLabel": "Віртуальний хол",
-  "lobby.pageTitle": "Протоколи безпеки · Хол",
   "lobby.imageAlt": "Сучасний біло-синій хол із трьома арковими проходами, рецепцією з вазою печива та бібліотекою",
   "lobby.infoTitle": "Інформація",
   "lobby.infoAbout": "Про платформу",

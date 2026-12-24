@@ -1,6 +1,6 @@
 import { EmbeddedHtmlAdapter } from './embedded-html-adapter.js';
 import { findProtocol, protocols } from '../src/data/protocol-registry.js';
-import { getLanguage, translate } from '../src/i18n/index.js';
+import { getLanguage, translate, setPageTitle } from '../src/i18n/index.js';
 import { createLanguageToggle } from '../src/i18n/language-toggle.js';
 
 const $ = (id) => document.getElementById(id);
@@ -39,7 +39,7 @@ function renderPlayerText() {
   for (const [id,key] of [['stage','stage'],['playerControls','controls'],['seek','seek'],['moduleSelect','module'],['speed','speed'],['volume','volume']]) $(id).setAttribute('aria-label',translate(`player.${key}`));
   ui.title.textContent = activeProtocol ? `${translate('classroom.protocol')} №${activeProtocol.order}` : translate('Матеріал готується');
   ui.title.title = activeProtocol?.title[getLanguage()] ?? '';
-  document.title = `${translate('player.eyebrow')} · ${ui.title.textContent}`;
+  setPageTitle(translate('site.pageLearning') + ' · ' + ui.title.textContent);
   report(statusKey, statusModule);
   if (config) syncControls(); else ui.play.textContent = `▶ ${translate('player.play')}`;
 }

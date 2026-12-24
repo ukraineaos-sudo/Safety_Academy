@@ -1,4 +1,4 @@
-import { translate } from '../i18n/index.js';
+import { translate, setPageTitle } from '../i18n/index.js';
 
 // RU: Подключает перевод подписей и доступных текстовых атрибутов холла.
 // EN: Connects translations for the lobby labels and accessible text attributes.
@@ -19,7 +19,7 @@ export function mountLobbyLocalization(wings, availability) {
   // RU: Обновляет подписи холла и названия недоступных направлений.
   // EN: Refreshes lobby labels and the names of unavailable learning areas.
   function render() {
-    document.title = translate('lobby.pageTitle');
+    setPageTitle(translate('site.pageLobby'));
     stage.setAttribute('aria-label', translate('lobby.sceneLabel'));
     stage.querySelector(':scope > img').alt = translate('lobby.imageAlt');
 

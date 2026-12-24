@@ -1,4 +1,4 @@
-# CODE_MAP — Safety Academy (Proto)
+# CODE_MAP — Протоколи безпеки / Safety Protocols (Proto)
 
 Карта кода и **общий журнал изменений** для парной работы агентов **Cursor** и **Codex**.
 
@@ -339,3 +339,6 @@ corridor.html → src/main.js
 
 ### [Codex] Lobby side extensions V2
 Desktop extension images align the right column base with the central scene and soften floor transitions. Left foliage is extended locally at the join. The central image, hotspots, and mobile rules remain unchanged. QA screenshots are in `docs/qa/lobby-seam/final/`.
+
+### [Codex] Название платформы
+- Названия UK/EN берутся из словарей. Общий setPageTitle обновляет заголовки и метаданные, HTML содержит украинские значения для поисковых роботов.
