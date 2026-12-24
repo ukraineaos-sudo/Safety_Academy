@@ -342,3 +342,6 @@ Desktop extension images align the right column base with the central scene and 
 
 ### [Codex] Название платформы
 - Названия UK/EN берутся из словарей. Общий setPageTitle обновляет заголовки и метаданные, HTML содержит украинские значения для поисковых роботов.
+
+### [Codex] Статическая сборка
+- `npm run build` формирует `dist/` только из `PUBLIC_FILES`. `vercel.json` задаёт команду, выходной каталог и защитные заголовки.
