@@ -4,4 +4,9 @@
 .modal-language-toggle button{min-height:36px;padding:0 10px;background:#fff}
 .modal-language-toggle button[aria-pressed=true]{background:#24568b;color:white}
 .material-language{margin:8px 0 0;color:#54738b;font-size:14px}
+#returnClass{display:inline-block;line-height:1.4;margin-bottom:8px}
+.player header>div:first-child>br{display:none}
+#eyebrow{display:block;line-height:1.4;margin:0 0 8px}
+#title{line-height:1.4;margin:0 0 8px}
+#materialLanguage{line-height:1.4;margin:0}
 @media(max-width:650px){header{align-items:flex-start}.player-header-tools{gap:8px}.modal-language-toggle button{padding:0 7px}}

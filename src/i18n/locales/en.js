@@ -43,6 +43,8 @@ export default {
   "viewer.next": "Next page",
   "viewer.larger": "Zoom in",
   "viewer.smaller": "Zoom out",
+  "viewer.settings": "Viewing tools",
+  "viewer.fit": "Fit to width",
   "Протоколи безпеки": "Safety Protocols",
   "Навчальна платформа з безпеки праці": "Occupational Safety Learning Platform",
   "Віртуальний кампус": "Virtual Campus",
@@ -185,6 +187,6 @@ export default {
   "cookies.acceptAll": "Accept all",
   "cookies.manage": "Manage preferences",
   "cookies.saved": "Cookie preferences saved for this demonstration.",
-  "cookies.welcomeTitle": "Would you like a cookie?",
+  "cookies.welcomeTitle": "Cookie preferences",
   "cookies.welcomeBody": "You can choose which optional cookies to allow. Access to the platform remains open either way."
 };

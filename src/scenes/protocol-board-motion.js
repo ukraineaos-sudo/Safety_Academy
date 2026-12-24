@@ -3,7 +3,11 @@ export function createBoardMotion($) {
   const view = $('classView'), board = $('classBoard'), panel = $('boardZoom'), shade = $('boardShade');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width:700px), (hover:none) and (pointer:coarse)');
+  const hintKey = 'academy:protocol-board-opened';
+  let boardOpened = false;
+  try { boardOpened = sessionStorage.getItem(hintKey) === 'true'; } catch {}
   let expanded = false, timer;
+  function updateHint() { board.classList.toggle('board-hint', mobile.matches && !boardOpened); }
   function geometry() {
     const a = board.getBoundingClientRect(), v = view.getBoundingClientRect();
     const w = mobile.matches ? view.clientWidth * .965 : Math.min(view.clientWidth * .85, 1060, (view.clientHeight - 24) * a.width / a.height);
@@ -31,8 +35,13 @@ export function createBoardMotion($) {
     if (expanded) return;
     clearTimeout(timer); panel.hidden = shade.hidden = true; board.style.opacity = '';
   }
-  function open(keyboard = false) {
+  function open(keyboard = false, userActivation = false) {
     if (view.inert || expanded) return;
+    if (userActivation && mobile.matches) {
+      boardOpened = true;
+      try { sessionStorage.setItem(hintKey, 'true'); } catch {}
+      updateHint();
+    }
     clearTimeout(timer);
     if (panel.hidden) {
       place(false); panel.hidden = shade.hidden = false;
@@ -53,7 +62,7 @@ export function createBoardMotion($) {
   function reset() {
     expanded = false; panel.inert = true;
     panel.classList.remove('expanded'); shade.classList.remove('expanded');
-    board.setAttribute('aria-expanded','false'); finish();
+    board.setAttribute('aria-expanded','false'); updateHint(); finish();
   }
   function inside(e,r) { return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
   // Test the original + final hit areas, not moving card boundaries. Hover reversals use the current CSS transform.
@@ -66,9 +75,9 @@ export function createBoardMotion($) {
     if (!inside(e,target) && !inside(e,start)) close();
   });
   view.addEventListener('pointerleave', e => { if (e.pointerType==='mouse' && mouse.matches) close(); });
-  board.addEventListener('click', () => open());
+  board.addEventListener('click', () => open(false,true));
   board.addEventListener('keydown', e => {
-    if(e.key==='Enter' || e.key===' ') { e.preventDefault(); open(true); }
+    if(e.key==='Enter' || e.key===' ') { e.preventDefault(); open(true,true); }
   });
   shade.addEventListener('click', close); $('boardClose').addEventListener('click', close);
   view.addEventListener('keydown', e => {
@@ -76,5 +85,7 @@ export function createBoardMotion($) {
   });
   panel.addEventListener('transitionend', e => { if(e.target===panel && (mobile.matches ? e.propertyName==='height' : e.propertyName==='transform')) finish(); });
   new ResizeObserver(() => { if(!panel.hidden) place(expanded); }).observe(view);
+  mobile.addEventListener('change', updateHint);
+  updateHint();
   return {close,reset};
 }

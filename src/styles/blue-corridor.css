@@ -42,3 +42,7 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
   .corridor-header{flex-wrap:wrap}
   #toFooter{order:5}
 }
+#intro{isolation:isolate;text-shadow:0 1px 3px #10203380}
+#intro::before{content:"";position:absolute;z-index:-1;inset:-24px -48px -28px -28px;pointer-events:none;background:radial-gradient(ellipse at 25% 55%,#14283be8 0%,#14283bd9 48%,#14283b00 100%)}
+#intro .eyebrow{color:#e0eaf3;font-size:11px;letter-spacing:1.5px}
+.corridor-header .brand,.corridor-header small,#status,#intro .eyebrow{display:none}

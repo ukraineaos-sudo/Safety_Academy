@@ -22,7 +22,7 @@ export class EmbeddedHtmlAdapter {
           this.cc = doc.getElementById('cc');
           if (!this.audio || !this.cc) throw new Error('player.errorInterface');
           const style = doc.createElement('style');
-          style.textContent = '.controls,.scene-nav{display:none!important}@media(min-width:900px){.lecture,.head{max-width:1220px!important}}';
+          style.textContent = '.controls,.scene-nav,.head-meta>strong,.topicline>.scene-count,.note{display:none!important}@media(min-width:900px){.lecture,.head{max-width:1220px!important}}';
           doc.head.append(style);
           const relay = (name) => { const fn = () => this.onEvent(name, this); this.audio.addEventListener(name, fn); this.listeners.push([name, fn]); };
           for (const name of ['timeupdate', 'durationchange', 'play', 'pause', 'ended', 'error']) relay(name);

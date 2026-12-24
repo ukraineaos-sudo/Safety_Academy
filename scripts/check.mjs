@@ -34,6 +34,18 @@ for (const filename of readdirSync(join(learningRoot, 'protocols')).filter(name 
 }
 for (const protocol of protocols) if (protocol.learning && (!PUBLIC_FILES.has(protocol.learning.config) || !existsSync(join(root, protocol.learning.config)))) throw new Error(`Missing learning config: ${protocol.id}`);
 console.log('Learning configurations OK');
+const {validateBank}=await import(pathToFileURL(join(root,'assessment/bank.js')).href);
+const {calculateResults}=await import(pathToFileURL(join(root,'assessment/results.js')).href);
+for(const p of protocols) if(p.assessment){
+  if(!PUBLIC_FILES.has(p.assessment.bank)||!PUBLIC_FILES.has(p.assessment.href.split('?')[0])) throw Error('Missing assessment');
+  const b=validateBank(JSON.parse(readFileSync(join(root,p.assessment.bank),'utf8')),p.id);
+  for(const n of [b.questions.length,20,19,0]){
+    const answers=new Map(b.questions.slice(0,n).map(q=>[q.id,q.correctOptionId]));
+    const r=calculateResults(b,answers);
+    if(r.correct!==n || r.percent!==100*n/b.questions.length || r.passed!==(r.percent>=b.settings.passingPercent)) throw Error('Invalid assessment result');
+  }
+}
+console.log('Assessment banks and scoring OK');
 for (const name of PUBLIC_FILES) if (!existsSync(join(root, name))) throw new Error('Missing public asset: '+name);
 for (const p of protocols) if (p.document) {
   const d=p.document;

@@ -92,7 +92,7 @@ export function mountLobbyLocalization(wings, availability) {
 
     const libraryLabel = translate('Бібліотека');
     const library = stage.querySelector('.library');
-    library.textContent = `${libraryLabel} →`;
+    library.querySelector('.action-label').textContent = libraryLabel;
     library.setAttribute('aria-label', libraryLabel);
     library.title = libraryLabel;
     mobileNav.querySelector('[data-action="library"]').textContent = libraryLabel;

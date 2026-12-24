@@ -4,7 +4,7 @@ export const protocols = [
   { id: 'protocol-01', order: 1,
     title: { uk: 'Організація безпечного проведення аварійно-відновлювальних робіт на енергетичному обладнанні, пошкодженому внаслідок воєнних дій', en: 'Organising safe emergency restoration work on energy equipment damaged by hostilities' },
     doorTitle: { uk: 'Аварійно-відновлювальні роботи', en: 'Emergency restoration work' },
-    document: { href: 'documents/index.html?protocol=protocol-01', src: 'documents/files/protocol-01.pdf', previews: Array.from({length:13}, (_,i)=>'documents/pages/protocol-01/p'+String(i+1).padStart(2,'0')+'.webp') }, learning: { href: 'learning/?protocol=protocol-01', config: 'learning/protocols/protocol-01.json' }, assessment: null },
+    document: { href: 'documents/index.html?protocol=protocol-01', src: 'documents/files/protocol-01.pdf', previews: Array.from({length:13}, (_,i)=>'documents/pages/protocol-01/p'+String(i+1).padStart(2,'0')+'.webp') }, learning: { href: 'learning/?protocol=protocol-01', config: 'learning/protocols/protocol-01.json' }, assessment: {href: 'assessment/index.html?protocol=protocol-01', bank: 'assessment/banks/protocol-01.json'} },
   { id: 'protocol-02', order: 2,
     title: { uk: 'Порядок виконання організаційно-технічних заходів у пошкоджених і тимчасових системах електропостачання', en: 'Organisational and technical measures in damaged and temporary power supply systems' },
     doorTitle: { uk: 'Організаційно-технічні заходи', en: 'Technical safety measures' },
