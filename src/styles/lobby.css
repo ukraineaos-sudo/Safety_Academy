@@ -72,3 +72,11 @@ html[lang="en"] .stage .desk-title{font-size:clamp(14px,2.15cqw,2.45cqw);letter-
        (hover: none) and (pointer: coarse) and (orientation: landscape) {
   .stage{width:100%;max-width:100%;}
 }
+
+/* Decorative outpaint wings clip only at the outer edges; stage geometry remains unchanged. */
+.lobby-scene{display:flex;align-items:stretch;justify-content:center;width:100%;overflow:hidden}
+.lobby-scene>.stage{flex:none}
+.lobby-scene::before,.lobby-scene::after{content:"";flex:1 1 0;min-width:0;background-size:auto 100%;background-repeat:no-repeat;pointer-events:none}
+.lobby-scene::before{background-image:url("../../assets/blue/lobby-extension-left.jpg");background-position:right center}
+.lobby-scene::after{background-image:url("../../assets/blue/lobby-extension-right.jpg");background-position:left center}
+@media(max-width:700px), (orientation:landscape) and (max-height:560px), (hover:none) and (pointer:coarse) and (orientation:landscape){.lobby-scene::before,.lobby-scene::after{display:none}}

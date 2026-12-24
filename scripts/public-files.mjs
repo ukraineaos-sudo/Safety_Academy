@@ -33,6 +33,8 @@ export const PUBLIC_FILES = new Set([
   'src/styles/blue-corridor.css',
   'src/styles/protocol-board.css',
   'assets/blue/lobby-symmetric-v7.png',
+  'assets/blue/lobby-extension-left.jpg',
+  'assets/blue/lobby-extension-right.jpg',
   'assets/blue/classroom.jpg',
   'assets/blue/plant.png',
   'assets/blue/wood.jpg',
