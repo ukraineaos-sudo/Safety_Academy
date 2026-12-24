@@ -6,7 +6,8 @@
 
 - Рабочее / предварительное название: **Safety Academy** (финальный бренд будет согласован отдельно; не фиксировать как окончательный в UI без запроса).
 - Локальная папка: `Proto`.
-- Git remote (аккаунт клиента): https://github.com/ukraineaos-sudo/Safety_Academy.git
+- Рабочий Git remote (аккаунт разработчика): https://github.com/Lewa2424/Safety_Academy.git.
+- Репозиторий клиента: https://github.com/ukraineaos-sudo/Safety_Academy.git — обновлять только по отдельному прямому указанию владельца после готовности сайта.
 - Продукт: демонстрационный frontend виртуальной академии (прототип V3.4). Это отдельный продукт; не копировать бренд, тексты и ассеты других проектов без явной задачи.
 - Стек сейчас: vanilla HTML/CSS + ES modules, локальный Node static server (`npm start`), WebGL с запасным Canvas. Backend, React, CMS и смена движка — вне текущего scope без отдельного согласования.
 - Эталон механики и оформления учебного крыла: `reference/Safety_Academy_V3_4.html` (не изменять).

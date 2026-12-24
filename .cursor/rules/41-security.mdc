@@ -21,7 +21,7 @@ alwaysApply: false
 
 - Не коммить `.env*` и токены.
 - `reference/` и исходные арт-файлы не предназначены для «оптимизации» ради публикации без запроса.
-- Remote клиента `ukraineaos-sudo/Safety_Academy` — push/deploy только по прямому разрешению.
+- Рабочий remote `Lewa2424/Safety_Academy` — для разработки. Remote клиента `ukraineaos-sudo/Safety_Academy` — push/deploy только по отдельному прямому разрешению после готовности проекта.
 
 ## UI
 
