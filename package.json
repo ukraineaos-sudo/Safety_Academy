@@ -1,0 +1,10 @@
+{
+  "name": "proto-academy",
+  "version": "0.3.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

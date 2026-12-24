@@ -1,0 +1,22 @@
+/* RU: Оформление общего окна настроек в сценах без окна холла.
+   EN: Shared preferences styling for scenes without the lobby dialog. */
+.cookie-manager-modal,.cookie-manager-toast{box-sizing:border-box;background:#fff;color:#18344f;border:1px solid #b7c9da;box-shadow:0 10px 35px #122d5033;border-radius:12px;font:15px Arial,sans-serif}
+.cookie-manager-modal{width:min(600px,calc(100% - 28px));max-height:86dvh;overflow:auto;padding:24px}
+.cookie-manager-modal::backdrop{background:#15283b77;backdrop-filter:blur(4px)}
+.cookie-manager-modal h2{font:700 26px Arial,sans-serif;margin:0 28px 14px 0}
+.cookie-manager-modal p{color:#43576b;line-height:1.55}
+.cookie-manager-modal label{display:flex;align-items:center;gap:12px;margin:12px 0}
+.cookie-manager-modal input[type=checkbox]{accent-color:#24568b;width:20px;height:20px;flex:none}
+.cookie-manager-modal .actions{display:flex;gap:8px;flex-wrap:wrap}
+.cookie-manager-modal button{font:13px Arial,sans-serif;color:#18344f;border:1px solid #b4c5d6;background:#fff;border-radius:6px;padding:11px 15px;cursor:pointer}
+.cookie-manager-modal button:hover{background:#e8f0f8;border-color:#356b9c}
+.cookie-manager-modal button:focus-visible{outline:3px solid #4289c2;outline-offset:3px}
+.cookie-manager-modal .actions button{flex:1}
+.cookie-manager-modal .actions .primary{background:#24568b;color:#fff;border-color:#24568b;font-weight:600}
+.cookie-manager-modal .actions .primary:hover{background:#173c64;color:#fff}
+.cookie-manager-modal .close{float:right;background:none;padding:4px 8px;font-size:18px;line-height:1.2}
+.cookie-manager-toast{position:fixed;z-index:20;bottom:20px;right:20px;max-width:340px;padding:12px 16px;pointer-events:none}
+.cookie-manager-toast[hidden]{display:none}
+.cookie-manager-modal .modal-language-toggle{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 0 10px;color:#53677c;font-size:12px}
+.cookie-manager-modal .modal-language-toggle button{padding:4px 8px;font-size:11px;border-radius:4px}
+.cookie-manager-modal .modal-language-toggle button[aria-pressed="true"]{background:#24568b;color:#fff;border-color:#24568b}

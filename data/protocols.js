@@ -1,0 +1,2 @@
+// Demonstration titles only; not approved learning materials.
+export const PROTOCOLS=['Working at Height','Confined Space','Fire Safety','Electrical Safety','Lifting Operations','Emergency Response','Machine Safety','Chemical Safety','Permit to Work','Manual Handling','Hazard Identification','Incident Investigation','Personal Protective Equipment','Safe Excavation','Risk Assessment','Contractor Safety'];

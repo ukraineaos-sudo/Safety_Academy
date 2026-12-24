@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Протоколи безпеки — коридор</title><link rel="stylesheet" href="src/styles/blue-corridor.css"><link rel="stylesheet" href="src/styles/protocol-board.css"><link rel="stylesheet" href="src/cookies/cookie-manager.css"><link rel="stylesheet" href="src/site/site-shell.css"></head>
+<body><div id="siteHeader"></div><main id="corridorScene">
+  <canvas id="world"></canvas><canvas id="outline"></canvas>
+  <section id="classView" aria-label="Classroom" aria-hidden="true" inert>
+    <div id="classStage"><img alt="Neutral institutional classroom with training desks and a presentation screen" src="assets/blue/classroom.jpg">
+      <div id="classBoard" role="button" tabindex="0" aria-expanded="false" aria-controls="boardZoom"><div class="board-label" id="classNumber">PROTOCOL 01</div><h2 id="classTitle"></h2><div class="board-line"></div><div class="board-sub">Протоколи безпеки · навчальний модуль</div></div>
+    </div>
+    <div id="boardShade" hidden></div>
+    <div id="boardZoom" role="region" aria-labelledby="boardZoomTitle" inert hidden><div class="board-zoom-inner"><div class="board-zoom-top"><span id="boardZoomNumber"></span><h2 id="boardZoomTitle"></h2><button id="boardClose" type="button" aria-label="Закрити">×</button></div><div class="board-cards">
+      <button class="board-card" data-zone="document" type="button"><span class="board-card-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 5h13l6 6v24H11zM24 5v7h6M15 19h11M15 24h11M15 29h8"/></svg></span><span class="board-card-label"></span><span class="board-card-state"></span></button>
+      <button class="board-card" data-zone="learning" type="button"><span class="board-card-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="32" height="23" rx="2"/><path d="m17 12 9 5.5-9 5.5zM12 34h16M20 29v5"/></svg></span><span class="board-card-label"></span><span class="board-card-state"></span></button>
+      <button class="board-card" data-zone="assessment" type="button"><span class="board-card-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="5" width="24" height="30" rx="2"/><path d="M14 13h12M14 20h12M14 27h7m2-1 2 2 4-5"/></svg></span><span class="board-card-label"></span><span class="board-card-state"></span></button>
+    </div><div id="boardNotice" role="status" aria-live="polite"></div></div></div>
+    <div id="classActions"><button id="classBack" type="button">← Назад у коридор</button></div>
+  </section>
+  <div class="corridor-header"><div class="brand">Протоколи безпеки</div><div class="space"></div><small>Віртуальний кампус / 03</small><button id="toLobby">← Хол</button><button id="catalog">Усі протоколи</button><button type="button" id="toFooter" class="shell-jump">Інформація ↓</button><button id="full" aria-label="Fullscreen">⛶</button></div>
+  <button type="button" id="toScene" class="shell-jump shell-jump-scene" hidden>↑ Кампус</button>
+  <div id="status"></div><div id="intro"><div class="eyebrow">International learning centre · Architectural demo</div><h1>Знання.<br>За кожними дверима.</h1><p>Прокручуй, щоб іти коридором. Обери аудиторію, щоб почати.</p></div>
+  <div class="corridor-controls" id="corridorControls"><span class="hint">◉ Scroll to walk</span><button id="prev" aria-label="Walk backward">−</button><span class="progressLabel">ENTRANCE</span><input id="progress" aria-label="Position in corridor" type="range" min="0" max="1000" value="0"><span class="progressLabel">END</span><button id="next" aria-label="Walk forward">+</button><button id="reset" aria-label="Return to entrance">↶</button></div>
+  <div id="tip"></div><aside class="panel" id="panel"></aside><div id="loading">ПІДГОТОВКА КАМПУСУ</div>
+</main><div id="siteFooter"></div><script type="module" src="src/main.js"></script></body></html>

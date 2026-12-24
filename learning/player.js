@@ -1,0 +1,176 @@
+import { EmbeddedHtmlAdapter } from './embedded-html-adapter.js';
+import { findProtocol, protocols } from '../src/data/protocol-registry.js';
+import { getLanguage, translate } from '../src/i18n/index.js';
+import { createLanguageToggle } from '../src/i18n/language-toggle.js';
+
+const $ = (id) => document.getElementById(id);
+const ui = Object.fromEntries(['title','moduleLabel','stage','elapsed','seek','total','play','moduleSelect','speed','cc','mute','volume','status','resume','resumeButton'].map(id => [id, $(id)]));
+const settings = {speed:1,volume:1,muted:false,captions:false};
+let config, durations, active = null, activeIndex = -1, standby = null, standbyIndex = -1, pending = null;
+let generation = 0, switching = false, completed = false, seeking = false;
+let activeProtocol = null, statusKey = '', statusModule = '';
+const languageToggle = createLanguageToggle();
+$('languages').append(languageToggle.element);
+
+// RU: Форматирует время лекции. EN: Formats lecture time.
+function formatTime(value) {
+  const seconds = Math.max(0,Math.floor(value || 0));
+  return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
+}
+// RU: Возвращает начало модуля на общей шкале. EN: Returns a module offset on the global timeline.
+function offset(index) { return durations.slice(0,index).reduce((sum,item)=>sum+item,0); }
+function total() { return offset(durations.length); }
+function report(key, moduleTitle = '') { statusKey = key; statusModule = moduleTitle; ui.status.textContent = key ? translate(key).replace('{module}', moduleTitle) : ''; }
+// RU: Переводит только оболочку плеера; утверждённые уроки остаются на украинском.
+// EN: Translates only the player shell; approved lessons stay in Ukrainian.
+function renderPlayerText() {
+  languageToggle.render();
+  $('returnClass').textContent = translate('classroom.panelClose');
+  $('returnClass').setAttribute('aria-label', translate('classroom.panelClose'));
+  $('eyebrow').textContent = translate('player.eyebrow');
+  $('materialLanguage').textContent = translate('player.materialLanguage');
+  $('moduleCaption').textContent = translate('player.module');
+  $('speedCaption').textContent = translate('player.speed');
+  $('volumeCaption').textContent = translate('player.volume');
+  $('resumeText').textContent = translate('player.resumeText');
+  ui.resumeButton.textContent = translate('player.resume');
+  ui.cc.setAttribute('aria-label', translate('player.captions'));
+  ui.mute.setAttribute('aria-label', translate(settings.muted ? 'player.unmute' : 'player.mute'));
+  for (const [id,key] of [['stage','stage'],['playerControls','controls'],['seek','seek'],['moduleSelect','module'],['speed','speed'],['volume','volume']]) $(id).setAttribute('aria-label',translate(`player.${key}`));
+  ui.title.textContent = activeProtocol ? `${translate('classroom.protocol')} №${activeProtocol.order}` : translate('Матеріал готується');
+  ui.title.title = activeProtocol?.title[getLanguage()] ?? '';
+  document.title = `${translate('player.eyebrow')} · ${ui.title.textContent}`;
+  report(statusKey, statusModule);
+  if (config) syncControls(); else ui.play.textContent = `▶ ${translate('player.play')}`;
+}
+function syncControls() {
+  const time = active ? offset(activeIndex)+active.currentTime : 0;
+  if (!seeking) ui.seek.value = Math.min(time,total());
+  ui.seek.max = total();
+  ui.elapsed.textContent = formatTime(time);
+  ui.total.textContent = formatTime(total());
+  ui.play.textContent = completed ? `↻ ${translate('player.replay')}` : !active || active.paused ? `▶ ${translate('player.play')}` : `❚❚ ${translate('player.pause')}`;
+  ui.play.disabled = !active || switching;
+  ui.moduleLabel.textContent = activeIndex < 0 ? '' : `${translate('player.module')} ${activeIndex+1} / ${config.modules.length}`;
+  ui.moduleSelect.value = String(activeIndex);
+}
+// RU: Обновляет реальную длительность после декодирования MP3. EN: Updates actual duration after MP3 decoding.
+function updateDuration(index, adapter) {
+  const value = adapter.duration;
+  if (Number.isFinite(value) && value > 0 && Math.abs(durations[index]-value)>.001) {
+    durations[index]=value;
+    syncControls();
+  }
+}
+function onModuleEvent(name, adapter) {
+  if (adapter === standby) { if (name === 'durationchange') updateDuration(standbyIndex,adapter); return; }
+  if (adapter !== active) return;
+  if (name === 'durationchange') updateDuration(activeIndex,adapter);
+  if (name === 'error') report('player.errorAudio');
+  if (name === 'ended') { void finishModule(adapter); return; }
+  if (name === 'timeupdate') {
+    adapter.resize();
+    if (adapter.duration-adapter.currentTime < 30) void preloadNext();
+  }
+  syncControls();
+}
+function createAdapter(index, mount) { return new EmbeddedHtmlAdapter(config.modules[index],mount,onModuleEvent); }
+function clearStandby() {
+  standby?.dispose(); standby=null; standbyIndex=-1;
+}
+// RU: Загружает только следующий модуль без воспроизведения. EN: Preloads only the next module without playback.
+async function preloadNext() {
+  const next=activeIndex+1;
+  if (next>=config.modules.length || standby || switching) return;
+  standbyIndex=next;
+  standby=createAdapter(next,ui.stage);
+  standby.frame.classList.add('standby');
+  const candidate=standby;
+  try { await candidate.ready; if (candidate===standby) updateDuration(next,candidate); }
+  catch { if (candidate===standby) clearStandby(); }
+}
+// RU: Активирует один модуль и удаляет прежний. EN: Activates one module and disposes the previous one.
+async function activate(index, localTime=0, shouldPlay=false) {
+  const token=++generation;
+  switching=true; completed=false; ui.resume.hidden=true;
+  pending?.dispose(); pending=null;
+  const previous=active;
+  if (previous) { previous.pause(); active=null; previous.dispose(); }
+  let candidate;
+  if (standby && standbyIndex===index) { candidate=standby; standby=null; standbyIndex=-1; candidate.frame.classList.remove('standby'); }
+  else { clearStandby(); candidate=createAdapter(index,ui.stage); }
+  pending=candidate;
+  activeIndex=index; report('player.loading', config.modules[index].title); syncControls();
+  try {
+    await candidate.ready;
+    if (token!==generation) { candidate.dispose(); return; }
+    pending=null;
+    active=candidate; candidate.apply(settings); updateDuration(index,candidate);
+    if (localTime>0) candidate.seek(localTime);
+    candidate.resize(); switching=false; syncControls(); report('');
+    if (shouldPlay) await startPlayback();
+  } catch(error) {
+    if (token!==generation) return;
+    pending=null;
+    candidate.dispose(); switching=false; report(error.message?.startsWith('player.') ? error.message : 'player.errorModule'); ui.play.disabled=true;
+  }
+}
+async function startPlayback() {
+  if (!active) return;
+  try { await active.play(); ui.resume.hidden=true; report(''); }
+  catch { ui.resume.hidden=false; report('player.allowAudio'); }
+  syncControls();
+}
+// RU: Переходит дальше только после нативного ended. EN: Advances only after the native ended event.
+async function finishModule(adapter) {
+  if (adapter!==active || switching) return;
+  const next=activeIndex+1;
+  if (next<config.modules.length) await activate(next,0,true);
+  else { completed=true; clearStandby(); syncControls(); report('player.complete'); }
+}
+// RU: Перематывает по общей шкале между модулями. EN: Seeks across modules on the global timeline.
+async function seekGlobal(position) {
+  const requested=Math.max(0,Math.min(position,total()));
+  let index=durations.length-1;
+  for (let i=0;i<durations.length;i++) if (requested<offset(i)+durations[i]) { index=i; break; }
+  const local=Math.min(requested-offset(index),durations[index]-.05);
+  const wasPlaying=active && !active.paused;
+  completed=false;
+  if (index===activeIndex && active) { active.seek(local); syncControls(); return; }
+  await activate(index,local,wasPlaying);
+}
+ui.play.onclick=async()=>{
+  if (completed) { await activate(0,0,true); return; }
+  if (!active || switching) return;
+  if (active.paused) await startPlayback(); else active.pause();
+  syncControls();
+};
+ui.resumeButton.onclick=()=>startPlayback();
+ui.seek.oninput=()=>{seeking=true; ui.elapsed.textContent=formatTime(Number(ui.seek.value));};
+ui.seek.onchange=async()=>{seeking=false; await seekGlobal(Number(ui.seek.value));};
+ui.moduleSelect.onchange=()=>seekGlobal(offset(Number(ui.moduleSelect.value)));
+ui.speed.onchange=()=>{settings.speed=Number(ui.speed.value); if(active)active.apply(settings);};
+ui.cc.onclick=()=>{settings.captions=!settings.captions; ui.cc.setAttribute('aria-pressed',String(settings.captions)); if(active)active.apply(settings);};
+ui.mute.onclick=()=>{settings.muted=!settings.muted; ui.mute.setAttribute('aria-pressed',String(settings.muted)); ui.mute.textContent=settings.muted?'🔇':'🔊'; ui.mute.setAttribute('aria-label',translate(settings.muted ? 'player.unmute' : 'player.mute')); if(active)active.apply(settings);};
+ui.volume.oninput=()=>{settings.volume=Number(ui.volume.value); if(active)active.apply(settings);};
+window.addEventListener('resize',()=>active?.resize());
+
+async function initialize() {
+  const protocolId=new URLSearchParams(location.search).get('protocol') || protocols.find(item => item.learning)?.id;
+  const protocol=findProtocol(protocolId); activeProtocol=protocol;
+  const back=document.getElementById('returnClass');
+  if(protocol) back.href='../corridor.html?protocol='+encodeURIComponent(protocol.id);
+  renderPlayerText();
+  if (!protocol?.learning?.config) throw new Error('player.unavailable');
+  const response=await fetch(`../${protocol.learning.config}`);
+  if (!response.ok) throw new Error('player.configMissing');
+  config=await response.json();
+  if (!Array.isArray(config.modules) || !config.modules.length || config.modules.some(m=>!m.id||!m.src||!(m.durationHint>0))) throw new Error('player.configInvalid');
+  durations=config.modules.map(m=>m.durationHint);
+  for (const [index,module] of config.modules.entries()) {
+    const option=document.createElement('option'); option.value=index; option.textContent=module.title; ui.moduleSelect.append(option);
+  }
+  await activate(0);
+}
+window.addEventListener('academy:language', renderPlayerText);
+initialize().catch(error=>{report(error.message?.startsWith('player.') ? error.message : 'player.errorModule');ui.play.disabled=true;});

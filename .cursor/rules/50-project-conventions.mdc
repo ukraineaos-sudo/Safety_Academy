@@ -1,0 +1,47 @@
+---
+description: "Постоянные соглашения по структуре и коду Proto V3.4; детали дизайна — в design-system.mdc и DESIGN.md."
+alwaysApply: true
+---
+
+# Safety Academy: соглашения проекта
+
+Соблюдай `AGENTS.md` (модульность, desktop/mobile, без самовольной смены арта и движка).
+
+## Стек
+
+- HTML + CSS + vanilla ES modules.
+- Node static server: `scripts/serve.mjs` (`npm start`).
+- Синтаксис-проверка: `scripts/check.mjs` (`npm run check`).
+- WebGL + Canvas fallback в сцене коридора.
+- Версии и scripts — только по фактическому `package.json`.
+
+## Структура
+
+- `index.html` — разметка оболочки и аудитории.
+- `src/main.js` — точка входа.
+- `src/scenes/corridor.js` — утверждённая сцена крыла V3.4.
+- `src/scenes/classroom.js` — представление аудитории.
+- `src/engine/` — шейдеры и материалы.
+- `src/styles/` — CSS коридора и аудитории.
+- `src/assets.js` — URL текстур.
+- `data/` — демо-данные.
+- `assets/` — рантайм-изображения.
+- `reference/` — неизменённый эталон и арт (не править без запроса).
+- `docs/` — вспомогательные списки (например `CHANGED_FILES.txt`).
+
+Новый функциональный элемент (холл, поиск, cookies, info wall) — **отдельный модуль/файл**, не «вклейка» в несвязанный код коридора без задачи на интеграцию.
+
+## Код
+
+- Следуй стилю ближайшего файла сцены/модуля.
+- Не рефактори `corridor.js` «заодно» при работе над холлом.
+- Не форматируй несвязанные файлы.
+- Комментируй только неочевидный инвариант, ограничение совместимости с V3.4 или побочный эффект.
+
+## Generated и процессы
+
+- UI следует `DESIGN.md` и `design-system.mdc`.
+- Изменённые пути — `changed-files-sync.mdc` → `docs/CHANGED_FILES.txt`.
+- Карта и журнал Cursor↔Codex — `CODE_MAP.md` (см. `20-code-map.mdc`).
+- Временное и распаковки — только `_ops/*` (см. `55-workspace-hygiene.mdc`).
+- Перед существенными изменениями — Git-коммит по правилу 6 в `AGENTS.md` (и только с разрешением на commit, если оно требуется).

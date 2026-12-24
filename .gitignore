@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Service workspace — keep folders, ignore transient contents
+_ops/tmp/**
+!_ops/tmp/.gitkeep
+_ops/unpack/**
+!_ops/unpack/.gitkeep
+_ops/inbox/**
+!_ops/inbox/.gitkeep
+!_ops/README.md

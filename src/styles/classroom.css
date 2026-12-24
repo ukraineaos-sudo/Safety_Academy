@@ -1,0 +1,18 @@
+/* V3.3 — independent classroom scene. Existing corridor renderer and assets are untouched. */
+#classView{position:absolute;inset:0;z-index:3;overflow:hidden;background:#292019;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility 0s linear .55s}
+#classView.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
+#classView::before{content:"";position:absolute;inset:0;background:linear-gradient(#20160f33,#20160f99),var(--class-photo) center/cover;filter:blur(25px);transform:scale(1.07)}
+#classStage{position:absolute;left:50%;top:50%;width:min(max(100vw,177.586dvh),250vw);aspect-ratio:1648/928;transform:translate(-50%,-50%);container-type:inline-size}
+#classStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+#classBoard{position:absolute;left:31.58%;top:31.36%;width:36.91%;height:25.13%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.05cqw;padding:1.8cqw 1.5cqw;color:#f7efde;overflow:hidden;container-type:normal;user-select:none;text-shadow:0 0 16px #eadcc21a}
+#classBoard .board-label{color:#d8ba86;font:500 .83cqw Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+#classTitle{font:400 3.12cqw/1.08 Georgia,serif;letter-spacing:-.045em;margin:0;max-width:100%;text-wrap:balance}
+#classBoard .board-line{width:4.2cqw;height:1px;background:#be9d6f;opacity:.8}
+#classBoard .board-sub{font:400 .76cqw/1.2 Arial,sans-serif;letter-spacing:.13em;color:#d5c9b7;text-transform:uppercase}
+#classActions{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:45px 28px 24px;background:linear-gradient(transparent,#211910d9)}
+#classActions button{background:#2b241dd9;border:1px solid #ebd9b566;backdrop-filter:blur(9px);min-height:44px}
+#classActions #classLearn{background:#efdbb5;color:#372a1a;border-color:#e0c69a;font-weight:600}
+#classActions #classLearn:hover{background:#fff0d4}
+#classActions .class-caption{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#eadcc4;text-align:center}
+@media(max-width:650px){#classActions{padding:30px 12px 16px;gap:8px}#classActions .class-caption{display:none}#classActions button{font-size:12px}#classBoard{gap:1.0cqw}}
+@media(prefers-reduced-motion:reduce){#classView,#classView.open{transition:none}}

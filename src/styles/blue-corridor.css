@@ -1,0 +1,44 @@
+
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#202327;color:#e7ecf3;font:14px Arial,sans-serif}#world,#outline{position:absolute;inset:0;width:100%;height:100%;display:block}#outline{pointer-events:none}.corridor-header,.corridor-controls{position:absolute;z-index:4;left:0;right:0;display:flex;align-items:center;gap:12px;padding:20px 28px}.corridor-header{top:0;background:linear-gradient(#191b1eba,transparent)}.corridor-controls{bottom:0;background:linear-gradient(transparent,#191b1ec9);padding-top:32px}.brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:2.8px;line-height:1.45}.brand svg{width:35px;color:#a8bbd8}.space{flex:1}small,.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#ccd2dc}button{font:inherit;color:inherit;border:1px solid #dae2ee4a;background:#202327c7;padding:12px 15px;border-radius:3px;cursor:pointer}button:hover,button:focus-visible{background:#3c434d;outline:1px solid #9eb3d2}input{accent-color:#a2b6d5;cursor:pointer;min-width:60px;flex:1}#intro{position:absolute;z-index:2;left:28px;bottom:103px;max-width:620px;pointer-events:none;text-shadow:0 2px 15px #12161c;transition:opacity .35s}#intro h1{font:400 clamp(35px,5.1vw,74px)/.97 Georgia,serif;letter-spacing:-2px;margin:13px 0 14px}#intro p{font-size:13px;color:#e9edf4}#tip{position:absolute;z-index:5;display:none;background:#dde4ee;color:#262b32;font-size:12px;padding:12px 15px;pointer-events:none;box-shadow:0 5px 20px #0003}#loading{position:absolute;inset:0;z-index:12;display:grid;place-items:center;background:#1e2125;color:#b7c6dc;letter-spacing:2px}#loading[hidden]{display:none}.hint{font-size:11px;white-space:nowrap}.progressLabel{font-size:10px;letter-spacing:1px;white-space:nowrap}.panel{position:absolute;z-index:7;top:83px;right:24px;bottom:83px;width:min(400px,calc(100% - 48px));background:#e9edf4;color:#262a30;padding:24px;overflow:auto;box-shadow:0 18px 70px #0e111575;display:none}.panel.open{display:block}.panel h2{font:400 32px Georgia,serif;margin:12px 0}.panel p{line-height:1.6;color:#505761}.panel button{background:#30363e;color:#f0f3f8;border:0}.panel .listbtn{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;background:none;color:#272c33;border-bottom:1px solid #b3bbc8;border-radius:0;padding:15px 0}.panel .listbtn:hover{background:#d7dee8}.panel .number{font:11px Arial;letter-spacing:1px;color:#576376}.panel .close{float:right}.panel label{font-size:12px;display:block;margin-top:20px}.panel select{padding:8px;background:#f5f7fa;border:1px solid #959fae;color:#262a30}.lesson{border-top:1px solid #bdc4cf;padding:13px 0}.pill{font-size:10px;letter-spacing:1px;border:1px solid #959faf;padding:5px 8px;display:inline-block;margin-top:8px}.dim{color:#798596}#status{position:absolute;top:82px;left:28px;z-index:2;font-size:10px;letter-spacing:1.4px;text-shadow:0 1px 4px black}.hidden{display:none!important}@media(max-width:650px){.corridor-header,.corridor-controls{padding:14px 12px;gap:8px}.corridor-header small,.hint,.progressLabel{display:none}#intro{left:16px;bottom:79px}#intro h1{font-size:42px}#status{left:16px;top:70px}.panel{top:66px;bottom:66px;right:10px;width:calc(100% - 20px)}button{padding:10px 12px}.brand{font-size:10px;letter-spacing:1.8px}}
+
+/* V3.3 — independent classroom scene. Existing corridor renderer and assets are untouched. */
+#classView{position:absolute;inset:0;z-index:3;overflow:hidden;background:#1c2026;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility 0s linear .55s}
+#classView.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
+#classView::before{content:"";position:absolute;inset:0;background:linear-gradient(#12161d33,#12161d99),var(--class-photo) center/cover;filter:blur(25px);transform:scale(1.07)}
+#classStage{position:absolute;left:50%;top:50%;width:min(max(100vw,177.586dvh),250vw);aspect-ratio:1648/928;transform:translate(-50%,-50%);container-type:inline-size}
+#classStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;filter:none}
+#classBoard{position:absolute;left:32.8%;top:31.5%;width:34.2%;height:23.2%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.05cqw;padding:1.8cqw 1.5cqw;color:#e3e9f2;overflow:hidden;container-type:normal;user-select:none;text-shadow:0 0 16px #cad4e21a}
+#classBoard .board-label{color:#96aac8;font:500 .83cqw Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+#classTitle{font:400 3.12cqw/1.08 Georgia,serif;letter-spacing:-.045em;margin:0;max-width:100%;text-wrap:balance}
+#classBoard .board-line{width:4.2cqw;height:1px;background:#7f92ae;opacity:.8}
+#classBoard .board-sub{font:400 .76cqw/1.2 Arial,sans-serif;letter-spacing:.13em;color:#bdc4cf;text-transform:uppercase}
+#classActions{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:45px 28px 24px;background:linear-gradient(transparent,#13171ed9)}
+#classActions button{background:#202328d9;border:1px solid #c0cde066;backdrop-filter:blur(9px);min-height:44px}
+#classActions #classLearn{background:#c1cfe3;color:#202731;border-color:#a8b9d2;font-weight:600}
+#classActions #classLearn:hover{background:#e1e8f2}
+#classActions .class-caption{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#ccd5e2;text-align:center}
+@media(max-width:650px){#classActions{padding:30px 12px 16px;gap:8px}#classActions .class-caption{display:none}#classActions button{font-size:12px}#classBoard{gap:1.0cqw}}
+@media(prefers-reduced-motion:reduce){#classView,#classView.open{transition:none}}
+
+.brand{font-size:17px;letter-spacing:.025em}.corridor-header{background:linear-gradient(#17212ee0,#17212e00)}.corridor-controls{background:linear-gradient(transparent,#17212ed9)}#intro h1,.panel h2,#classTitle{font-family:Arial,sans-serif}#intro h1{font-weight:500;font-size:clamp(32px,4.5vw,65px);letter-spacing:-.035em}#intro{text-shadow:0 2px 8px #14283e,0 0 24px #14283e}.corridor-header,.corridor-controls{color:white}#classActions #classLearn{background:#24568b;color:white;border-color:#a4c3df}#classActions #classLearn:hover{background:#1b436c}#classBoard .board-label{color:#bddeff}.panel{background:#fff;color:#173553}.panel button{background:#24568b;color:white}.panel .listbtn{background:white;color:#173553}.panel .listbtn:hover{background:#edf4fb}
+/* RU: Область сцены отделена от общих шапки и подвала. EN: Scene viewport is separate from the shared shell. */
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+/* RU: Высота сцены = viewport минус фактическая шапка (--sa-shell-header-height из main.js).
+   EN: Scene height = viewport minus the real header height (--sa-shell-header-height from main.js).
+   min-height capped so short landscape viewports do not clip bottom controls. */
+#corridorScene{position:relative;width:100%;height:calc(100dvh - var(--sa-shell-header-height, 100px));min-height:min(400px, calc(100dvh - var(--sa-shell-header-height, 100px)));overflow:hidden}
+#corridorScene #world,#corridorScene #outline{position:absolute}
+#corridorScene #classStage{width:min(max(100%,177.586cqh),250%)}
+#corridorScene{container-type:size}
+
+/* MOB-003: original scene/footer jumps on touch and narrow viewports. */
+.shell-jump{display:none;align-items:center;gap:6px;white-space:nowrap}
+.shell-jump-scene{position:fixed;right:14px;bottom:14px;z-index:30;min-height:44px;padding:10px 14px;border-radius:999px;background:#203D59e8;border:1px solid #9eb4cc88;box-shadow:0 8px 24px #0b172866}
+@media (max-width:700px), (hover:none) and (pointer:coarse){
+  #toFooter.shell-jump{display:inline-flex}
+  #toScene.shell-jump.is-visible{display:inline-flex}
+}
+@media (max-width:650px){
+  .corridor-header{flex-wrap:wrap}
+  #toFooter{order:5}
+}

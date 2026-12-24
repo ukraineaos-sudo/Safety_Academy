@@ -1,0 +1,39 @@
+/* Lobby header / Шапка головного холу. */
+.lobby-header{display:block;padding:0;min-height:0;border:0;box-shadow:none;background:#203D59;color:#fff}
+.lobby-header-main{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px clamp(16px,3vw,40px)}
+.lobby-brand{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lobby-brand strong{font-size:17px;line-height:1.2;letter-spacing:.01em}
+.lobby-brand span{font-size:12px;line-height:1.3;color:#BACDDD}
+.lobby-header-actions{display:flex;align-items:center;gap:26px;flex-shrink:0}
+.lobby-header .lobby-header-actions button{padding:8px 0;border:0;border-radius:0;background:transparent;color:#fff;font-size:13px}
+.lobby-header .lobby-header-actions button:hover{text-decoration:underline;background:transparent}
+.language-preview{display:flex;align-items:center;gap:6px;color:#BACDDD;font-size:12px;white-space:nowrap}
+.language-preview svg{width:17px;height:17px;margin-right:2px}
+.language-preview strong{color:#fff}
+.lobby-breadcrumb{display:flex;gap:9px;align-items:center;min-height:32px;padding:6px clamp(16px,3vw,40px);background:#F5F7FA;color:#53677c;font-size:12px;line-height:1.4}
+.lobby-breadcrumb [aria-current]{color:#203D59}
+@media(max-width:700px){.lobby-header{padding:0}.lobby-header-main{min-height:0;padding:12px 16px;gap:12px}.lobby-brand strong{font-size:14px;white-space:normal}.lobby-brand span{font-size:11px}.lobby-header-actions{gap:12px}.lobby-header .lobby-header-actions button{font-size:12px;white-space:nowrap}.lobby-breadcrumb{padding:6px 16px;font-size:11px}}
+@media(max-width:370px){.lobby-header-main{flex-wrap:wrap}.lobby-header-actions{margin-left:auto}}
+
+/* Lobby footer / Підвал головного холу. */
+.lobby-footer{display:block;width:100%;min-height:0;margin-top:auto;padding:26px clamp(16px,3vw,40px) 14px;border:0;background:#203D59;color:#fff;box-shadow:none}
+.lobby-footer-columns{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(24px,5vw,72px);max-width:1200px;margin:0 auto 20px}
+.lobby-footer h2{margin:0 0 10px;color:#fff;font-size:14px;line-height:1.35;font-weight:600}
+.lobby-footer p{max-width:310px;margin:0;color:#BACDDD;font-size:13px;line-height:1.5}
+.lobby-footer-section{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lobby-footer-section h2{margin-bottom:8px}
+.lobby-footer button{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:4px 0;border:0;border-radius:0;background:transparent;color:#BACDDD;font-size:13px;text-align:left;line-height:1.4}
+.lobby-footer button:hover{background:transparent;color:#fff;text-decoration:underline}
+.lobby-footer button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lobby-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding-top:12px;border-top:1px solid #BACDDD66;color:#BACDDD;font-size:12px}
+.lobby-footer-bottom svg{width:17px;height:17px;flex:none}
+@media(max-width:700px){.lobby-footer{padding:24px 16px 16px}.lobby-footer-columns{grid-template-columns:1fr 1fr;gap:22px 20px}.lobby-footer-about{grid-column:1/-1}.lobby-footer-bottom{flex-wrap:wrap}.lobby-footer button{font-size:12px;min-height:32px}}
+@media(max-width:330px){.lobby-footer-columns{grid-template-columns:1fr}.lobby-footer-about{grid-column:auto}}
+
+
+.lobby-breadcrumb a,.lobby-breadcrumb button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
+.lobby-breadcrumb a:hover,.lobby-breadcrumb button:hover{text-decoration:underline}
+.lobby-breadcrumb [aria-current]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#siteHeader,#siteFooter{width:100%}
+
+.lobby-header .language-preview button{font-size:12px;color:#BACDDD}.lobby-header .language-preview button[aria-pressed="true"]{color:#fff;font-weight:700}@media(max-width:700px){.lobby-header-main{flex-wrap:wrap}.lobby-header-actions{margin-left:auto}}
