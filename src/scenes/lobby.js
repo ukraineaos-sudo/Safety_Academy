@@ -78,6 +78,7 @@ function button(text, fn, cls = 'item') {
   return node;
 }
 
+let modalOpener = null;
 function show(heading, options = {}) {
   if (!options.preserveActive) {
     materialCatalog?.deactivate();
@@ -85,7 +86,10 @@ function show(heading, options = {}) {
   }
   title.textContent = heading;
   content.replaceChildren();
-  if (!modal.open) modal.showModal();
+  if (!modal.open) {
+    modalOpener = document.activeElement;
+    modal.showModal();
+  }
   return content;
 }
 
@@ -188,6 +192,8 @@ closeButton.addEventListener('click', () => modal.close());
 modal.addEventListener('close', () => {
   materialCatalog.deactivate();
   lobbyModals.deactivate();
+  if (modalOpener && typeof modalOpener.focus === 'function') modalOpener.focus();
+  modalOpener = null;
 });
 modal.addEventListener('click', event => {
   if (event.target !== modal) return;

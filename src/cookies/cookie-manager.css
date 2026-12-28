@@ -10,7 +10,7 @@
 .cookie-manager-modal .actions{display:flex;gap:8px;flex-wrap:wrap}
 .cookie-manager-modal button{font:13px Arial,sans-serif;color:#18344f;border:1px solid #b4c5d6;background:#fff;border-radius:6px;padding:11px 15px;cursor:pointer}
 .cookie-manager-modal button:hover{background:#e8f0f8;border-color:#356b9c}
-.cookie-manager-modal button:focus-visible{outline:3px solid #4289c2;outline-offset:3px}
+.cookie-manager-modal button:focus-visible,.cookie-manager-modal input:focus-visible{outline:3px solid #4289c2;outline-offset:3px}
 .cookie-manager-modal .actions button{flex:1}
 .cookie-manager-modal .actions .primary{background:#24568b;color:#fff;border-color:#24568b;font-weight:600}
 .cookie-manager-modal .actions .primary:hover{background:#173c64;color:#fff}

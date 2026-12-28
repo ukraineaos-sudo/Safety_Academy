@@ -12,6 +12,8 @@ let prefsOpen = false;
 let draft = null;
 let languageBound = false;
 let closeBound = false;
+let welcomeKeysBound = false;
+let lastFocus = null;
 
 const CATEGORIES = [
   ['necessary', 'cookies.necessary', 'cookies.necessaryDesc'],
@@ -91,6 +93,33 @@ function bindClose() {
     if (!prefsOpen) return;
     prefsOpen = false;
     draft = null;
+    restoreFocus();
+  });
+}
+
+function rememberFocus() {
+  if (!lastFocus) lastFocus = document.activeElement;
+}
+
+function restoreFocus() {
+  if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  lastFocus = null;
+}
+
+function focusPreferences() {
+  const modal = host?.modal;
+  if (!modal) return;
+  const target = modal.querySelector('button, input:not([disabled]), select, textarea, a[href]');
+  target?.focus();
+}
+
+function bindWelcomeKeys() {
+  if (welcomeKeysBound) return;
+  welcomeKeysBound = true;
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (!host?.welcome || host.welcome.hidden || host.modal?.open) return;
+    dismiss();
   });
 }
 
@@ -124,6 +153,7 @@ function renderPreferences() {
   const values = { ...currentDraft(), necessary: true };
   draft = values;
 
+  if (!prefsOpen) rememberFocus();
   const content = scene.show(translate('cookies.title'));
   labelClose(scene.modal.querySelector('.close, #close'));
 
@@ -161,6 +191,7 @@ function renderPreferences() {
   );
   content.append(actions);
   prefsOpen = true;
+  focusPreferences();
 }
 
 function save(value) {
@@ -170,6 +201,7 @@ function save(value) {
   try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
   if (host?.welcome) host.welcome.hidden = true;
   if (host?.modal?.open) host.modal.close();
+  restoreFocus();
   ensureHost().notify(translate('cookies.saved'));
 }
 
@@ -187,6 +219,7 @@ function configure(sceneHost) {
   else if (sceneHost?.welcome && !host.welcome) host.welcome = sceneHost.welcome;
   bindClose();
   bindLanguage();
+  bindWelcomeKeys();
   if (host.welcome && !consent) host.welcome.hidden = false;
   renderWelcome();
 }
@@ -194,6 +227,7 @@ function configure(sceneHost) {
 function open() {
   ensureHost();
   bindLanguage();
+  rememberFocus();
   draft = {
     necessary: true,
     analytics: !!consent?.analytics,

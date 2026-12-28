@@ -6,6 +6,12 @@ import {calculateResults} from './results.js';
 const protocol=findProtocol(new URLSearchParams(location.search).get('protocol'));
 const app=document.getElementById('app'), back=document.getElementById('back');
 let bank, session, screen='start';
+// RU: Отображает процент с одним знаком, решение о пороге остаётся по фактическому значению.
+// EN: Shows one decimal place; pass/fail still uses the exact percentage.
+function formatPercent(percent){
+  const rounded=Math.round(percent*10)/10;
+  return (Number.isInteger(rounded)?String(rounded):rounded.toFixed(1))+'%';
+}
 const words={
  uk:['До аудиторії','Розпочати тестування','Перевірити відповідь','Наступне питання','Результат','Повторити тест','Правильно','Неправильно','Матеріал українською','Питання','Рекомендований поріг','Питання обираються по одному. Оберіть відповідь і підтвердьте її.','Самоперевірка не передбачає видачі сертифіката.','Поріг досягнуто','Поріг не досягнуто','Помилки та повторення','Розділ протоколу','Тема лекції','Банк питань недоступний або некоректний.'],
  en:['Back to classroom','Start assessment','Check answer','Next question','Result','Retry','Correct','Incorrect','Test material is in Ukrainian','Question','Recommended threshold','Choose one answer and confirm it before continuing.','Self assessment does not provide a certificate.','Threshold reached','Threshold not reached','Errors and review','Protocol section','Lecture topic','Question bank unavailable or invalid.']
@@ -57,7 +63,7 @@ function render(){
  }
  if(screen==='result'){
  const r=calculateResults(bank,session.answers);
- app.append(el('h1',t(4)+' · '+r.percent+'%'));para(app,t(r.passed?13:14));
+ app.append(el('h1',t(4)+' · '+formatPercent(r.percent)));para(app,t(r.passed?13:14));
  para(app,t(6)+': '+r.correct+' · '+t(7)+': '+r.incorrect);
  for(const m of r.modules)para(app,m.title+' — '+m.correct+'/'+m.total);
  app.append(el('h2',t(15)));

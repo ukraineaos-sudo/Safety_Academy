@@ -8,7 +8,7 @@ export const protocols = [
   { id: 'protocol-02', order: 2,
     title: { uk: 'Порядок виконання організаційно-технічних заходів у пошкоджених і тимчасових системах електропостачання', en: 'Organisational and technical measures in damaged and temporary power supply systems' },
     doorTitle: { uk: 'Організаційно-технічні заходи', en: 'Technical safety measures' },
-    document: null, learning: null, assessment: null },
+    document: { href: 'documents/index.html?protocol=protocol-02', src: 'documents/files/protocol-02.pdf', previews: Array.from({length:11}, (_,i)=>'documents/pages/protocol-02/p'+String(i+1).padStart(2,'0')+'.webp') }, learning: { href: 'learning/?protocol=protocol-02', config: 'learning/protocols/protocol-02.json' }, assessment: {href:'assessment/index.html?protocol=protocol-02', bank:'assessment/banks/protocol-02.json'} },
   { id: 'protocol-03', order: 3,
     title: { uk: 'Психосоціальна безпека під час організації аварійно-відновлювальних робіт', en: 'Psychosocial safety in organising emergency restoration work' },
     doorTitle: { uk: 'Психосоціальна безпека', en: 'Psychosocial safety' },

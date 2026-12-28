@@ -13,11 +13,12 @@ function walk(dir) {
   }
 }
 
-for (const dir of ['src', 'data', 'scripts', 'learning', 'documents']) walk(join(root, dir));
+for (const dir of ['src', 'data', 'scripts', 'learning', 'documents', 'assessment']) walk(join(root, dir));
 console.log('JavaScript syntax OK');
 
 const learningRoot = join(root, 'learning');
 const { PUBLIC_FILES } = await import(pathToFileURL(join(root, 'scripts/public-files.mjs')).href);
+const { isVersionedLectureHtml, cacheControlFor, IMMUTABLE_LECTURE_CACHE, LOCAL_DEV_CACHE } = await import(pathToFileURL(join(root, 'scripts/cache-policy.mjs')).href);
 const { protocols } = await import(pathToFileURL(join(root, 'src/data/protocol-registry.js')).href);
 for (const filename of readdirSync(join(learningRoot, 'protocols')).filter(name => name.endsWith('.json'))) {
   const configPath = `learning/protocols/${filename}`;
@@ -27,6 +28,7 @@ for (const filename of readdirSync(join(learningRoot, 'protocols')).filter(name 
   for (const module of config.modules) {
     if (typeof module.id !== 'string' || !module.id || ids.has(module.id) || typeof module.title !== 'string' || !module.title ||
         typeof module.src !== 'string' || !/^modules\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.html$/.test(module.src) ||
+        !isVersionedLectureHtml(`learning/${module.src}`) ||
         !Number.isFinite(module.durationHint) || module.durationHint <= 0 ||
         !existsSync(join(learningRoot, module.src)) || !PUBLIC_FILES.has(`learning/${module.src}`)) throw new Error(`Invalid module in ${configPath}`);
     ids.add(module.id);
@@ -39,14 +41,27 @@ const {calculateResults}=await import(pathToFileURL(join(root,'assessment/result
 for(const p of protocols) if(p.assessment){
   if(!PUBLIC_FILES.has(p.assessment.bank)||!PUBLIC_FILES.has(p.assessment.href.split('?')[0])) throw Error('Missing assessment');
   const b=validateBank(JSON.parse(readFileSync(join(root,p.assessment.bank),'utf8')),p.id);
-  for(const n of [b.questions.length,20,19,0]){
+  const threshold=Math.ceil(b.questions.length*b.settings.passingPercent/100);
+  const cases=[...new Set([0,Math.max(0,threshold-1),threshold,Math.min(b.questions.length,threshold+1),b.questions.length])];
+  for(const n of cases){
     const answers=new Map(b.questions.slice(0,n).map(q=>[q.id,q.correctOptionId]));
     const r=calculateResults(b,answers);
-    if(r.correct!==n || r.percent!==100*n/b.questions.length || r.passed!==(r.percent>=b.settings.passingPercent)) throw Error('Invalid assessment result');
+    if(r.correct!==n || r.percent!==100*n/b.questions.length || r.passed!==(100*n>=b.settings.passingPercent*b.questions.length)) throw Error('Invalid assessment result');
   }
 }
 console.log('Assessment banks and scoring OK');
 for (const name of PUBLIC_FILES) if (!existsSync(join(root, name))) throw new Error('Missing public asset: '+name);
+for (const license of ['assets/fonts/OFL-Inmost.txt', 'assets/fonts/OFL-Cormorant.txt']) {
+  if (!PUBLIC_FILES.has(license) || !existsSync(join(root, license))) throw new Error('Missing public font license: ' + license);
+}
+for (const name of PUBLIC_FILES) {
+  if (name.startsWith('learning/modules/') && name.endsWith('.html') && !isVersionedLectureHtml(name)) throw new Error('Unversioned lecture HTML: ' + name);
+  if (isVersionedLectureHtml(name) && cacheControlFor(name) !== IMMUTABLE_LECTURE_CACHE) throw new Error('Lecture cache policy mismatch: ' + name);
+}
+if (cacheControlFor('learning/index.html', { local: true }) !== LOCAL_DEV_CACHE) throw new Error('Local shell cache must stay no-store');
+if (cacheControlFor('learning/protocols/protocol-01.json') === IMMUTABLE_LECTURE_CACHE) throw new Error('JSON configs must not use immutable lecture cache');
+const lobbyCss = readFileSync(join(root, 'src/styles/lobby.css'), 'utf8');
+if (/\.searchbox input\{[^}]*outline:\s*none/.test(lobbyCss)) throw new Error('Search input still hides focus outline');
 for (const p of protocols) if (p.document) {
   const d=p.document;
   if (!PUBLIC_FILES.has(d.href.split('?')[0]) || !PUBLIC_FILES.has(d.src) || !readFileSync(join(root,d.src)).subarray(0,5).equals(Buffer.from('%PDF-')) || !d.previews?.length || d.previews.some(name=>!PUBLIC_FILES.has(name))) throw new Error('Invalid document: '+p.id);
@@ -70,7 +85,9 @@ console.log(`i18n dictionaries OK (${ukKeys.length} keys each)`);
 const required = [
   'cookies.title', 'cookies.welcomeTitle', 'cookies.saved',
   'lobby.info.title', 'lobby.library.empty', 'lobby.modal.close',
-  'site.languageLabel', 'Матеріал готується'
+  'site.languageLabel', 'Матеріал готується',
+  'player.errorUnavailable', 'player.errorHttp', 'player.errorNetwork',
+  'player.errorTimeout', 'player.errorStructure', 'player.retry'
 ];
 const missing = required.filter(key => !(key in uk) || !(key in en));
 if (missing.length) {
@@ -78,3 +95,5 @@ if (missing.length) {
   process.exit(1);
 }
 console.log('Required localization keys present');
+
+await import('./check-cache.mjs');

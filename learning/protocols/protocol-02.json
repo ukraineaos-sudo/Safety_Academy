@@ -1,0 +1,40 @@
+{
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Електричні небезпеки пошкодженого об’єкта",
+      "src": "modules/protocol-02/Protocol02_M01_Industrial_V1_2.html",
+      "durationHint": 317.695
+    },
+    {
+      "id": "module-02",
+      "title": "Джерела живлення та прихована напруга",
+      "src": "modules/protocol-02/Protocol02_M02_Industrial_V1_0.html",
+      "durationHint": 320.342
+    },
+    {
+      "id": "module-03",
+      "title": "Організація та контроль оперативних перемикань",
+      "src": "modules/protocol-02/Protocol02_M03_Industrial_V1_0.html",
+      "durationHint": 305.203
+    },
+    {
+      "id": "module-04",
+      "title": "Підготовка електробезпечного робочого місця",
+      "src": "modules/protocol-02/Protocol02_M04_Industrial_V1_0.html",
+      "durationHint": 341.566
+    },
+    {
+      "id": "module-05",
+      "title": "Засоби електрозахисту та захист від електричної дуги",
+      "src": "modules/protocol-02/Protocol02_M05_Industrial_V1_0.html",
+      "durationHint": 348.392
+    },
+    {
+      "id": "module-06",
+      "title": "Контрольоване відновлення електропостачання",
+      "src": "modules/protocol-02/Protocol02_M06_Industrial_V1_1.html",
+      "durationHint": 348.299
+    }
+  ]
+}
