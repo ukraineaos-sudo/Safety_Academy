@@ -6,7 +6,7 @@ import { PUBLIC_FILES } from './public-files.mjs';
 import { cacheControlFor } from './cache-policy.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const realRoot = await realpath(root);
-const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json','.pdf':'application/pdf','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
+const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json','.pdf':'application/pdf','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
 const disableCache = process.env.PROTO_NO_STORE === '1';
 // Inline scripts/styles and embedded media are required by the approved standalone lessons.
 const securityHeaders = {

@@ -175,7 +175,7 @@ export function createLobbyModals({ show, button, el, wings, availability, route
     }
     if (active.type === 'library') {
       root.append(el('p', translate('lobby.library.body')));
-      root.append(el('p', translate('lobby.library.empty'), 'note'));
+      root.append(el('p', translate('lobby.library.empty'), 'library-delivery'));
       return;
     }
     if (active.type === 'wing') {

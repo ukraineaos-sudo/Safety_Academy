@@ -1,4 +1,4 @@
-*{box-sizing:border-box}body{margin:0;background:#e9eff2;color:#203548;font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto;min-height:100dvh;background:#fafcfc;padding:clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}button,a{font:inherit;color:#204b6b}button{cursor:pointer;border:1px solid #aabfce;border-radius:6px;background:white;padding:8px 14px;min-height:44px}a{display:inline-flex;align-items:center;min-height:44px}button:disabled{opacity:.5;cursor:default}.primary{background:#ffcb66;color:#203548;font-weight:650;border:0}h1,h2{line-height:1.3}article,.option{border:1px solid #b9cbd7;border-radius:8px;padding:14px;margin:10px 0;background:white}.option{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer}.option input{flex:none}.correct{background:#e2f3e7;border-color:#39925b}.wrong{background:#fbe5e5;border-color:#bc4545}progress{width:100%;accent-color:#d49b31}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}#languages button{min-height:44px}p{overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2879b1;outline-offset:2px}
+*{box-sizing:border-box}body{margin:0;background:#e9eff2;color:#203548;font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto;min-height:100dvh;background:#fafcfc;padding:clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}button,a{font:inherit;color:#204b6b}button{cursor:pointer;border:1px solid #aabfce;border-radius:6px;background:white;padding:8px 14px;min-height:44px}a{display:inline-flex;align-items:center;min-height:44px}button:disabled{opacity:.5;cursor:default}.primary{background:#ffcb66;color:#203548;font-weight:650;border:0}h1,h2{line-height:1.3}article,.option{border:1px solid #b9cbd7;border-radius:8px;padding:14px;margin:10px 0;background:white}.option{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer}.option input{flex:none}.correct{background:#e2f3e7;border-color:#39925b}.wrong{background:#fbe5e5;border-color:#bc4545}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}#languages button{min-height:44px}p{overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2879b1;outline-offset:2px}
 .option span,h1,h2,article{overflow-wrap:anywhere;min-width:0}main{overflow-wrap:anywhere}a{max-width:100%}
 
 .assessment-intro{background:#f1f4f5;border:1px solid #d3dbdf;border-radius:12px;padding:16px}
@@ -28,3 +28,24 @@
 .source-links a{padding:6px 12px;border:1px solid #94b1c2;border-radius:7px;background:#fff;color:#204b6b;text-decoration:underline;text-underline-offset:3px}
 .actions button:not(.primary){background:#f1f6f9}
 .score-note{font-size:.88rem;color:#526b7d;margin:8px 0}
+
+/* Question navigation */
+.question-count{margin:14px 0 0}
+.question-nav{display:flex;align-items:center}
+.question-grid{position:relative;display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.question-grid::-webkit-scrollbar{display:none}
+.question-step{position:relative;flex:1 0 26px;padding:0 2px;border:none;background:transparent}
+.question-step::before{content:'';display:block;height:8px;border-radius:3px;background:#d3dbdf}
+.question-step.right::before{background:#39925b}
+.question-step.wrong::before{background:#bc4545}
+.question-step[aria-current]::after{content:'';position:absolute;top:29px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom:7px solid #237aa3;border-top:none}
+.question-step:focus-visible{outline-offset:-3px}
+.strip-arrow{display:none;flex:none;padding:0;width:32px;font-size:24px;border:none;background:transparent}
+@media(hover:hover) and (pointer:fine){
+ .overflow .strip-arrow{display:block}
+ .question-step:hover,.strip-arrow:enabled:hover{background:#e9eff2}
+}
+@media(pointer:coarse){.question-step{flex-basis:44px}}
+.question-title{margin-top:4px}
+.question-actions{margin-bottom:16px}
+@media(max-width:600px){.question-actions button{flex:1 1 130px}}

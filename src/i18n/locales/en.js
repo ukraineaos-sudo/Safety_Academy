@@ -174,7 +174,7 @@ export default {
   "lobby.info.privacyBody": "The privacy policy is not connected yet. This is a demonstration placeholder.",
   "lobby.info.termsBody": "The terms of use are not connected yet. This is a demonstration placeholder.",
   "lobby.library.body": "A section for publications and additional resources.",
-  "lobby.library.empty": "No publications are available yet.",
+  "lobby.library.empty": "The books are on their way. We’re getting the shelves ready!",
   "lobby.wing.pick": "Choose a material. In the finished platform this entrance will open the matching learning area.",
   "lobby.wing.demoNote": "{count} demonstration titles · Not approved learning content",
   "lobby.course.section": "Learning area · {wing}",

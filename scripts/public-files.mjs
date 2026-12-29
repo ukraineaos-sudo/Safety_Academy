@@ -32,6 +32,8 @@ export const PUBLIC_FILES = new Set([
   'src/styles/lobby.css',
   'src/styles/blue-corridor.css',
   'src/styles/protocol-board.css',
+  'assets/brand.svg',
+  'assets/favicon.svg',
   'assets/blue/lobby-symmetric-v7.png',
   'assets/blue/lobby-extension-left.jpg',
   'assets/blue/lobby-extension-left-seam.jpg',
