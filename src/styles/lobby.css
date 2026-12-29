@@ -84,7 +84,8 @@ html[lang="en"] .stage .desk-title{font-size:clamp(14px,2.15cqw,2.45cqw);letter-
 .info-mobile-icon{display:none}
 @media (max-width:700px), (hover:none) and (pointer:coarse) {
   .stage .info,.stage .info:hover{padding:0;background:linear-gradient(125deg,#253f5b,#19324d 65%,#203b55)}
-  .stage .info strong,.stage .info small,.stage .reception{display:none}
+  .stage .info strong,.stage .info small{display:none}
+  @media(max-width:700px){.stage .reception{display:none}}
   .stage .jar{display:none}
   .stage .w1 .wing-arrow{display:none}
   .stage .w1 .wing-text{font-size:clamp(10px,2.7cqw,24px);font-weight:600;line-height:1.1}

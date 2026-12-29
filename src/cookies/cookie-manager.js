@@ -9,17 +9,11 @@ try { consent = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch 
 
 let host = null;
 let prefsOpen = false;
-let draft = null;
+
 let languageBound = false;
 let closeBound = false;
 let welcomeKeysBound = false;
 let lastFocus = null;
-
-const CATEGORIES = [
-  ['necessary', 'cookies.necessary', 'cookies.necessaryDesc'],
-  ['analytics', 'cookies.analytics', 'cookies.analyticsDesc'],
-  ['personalisation', 'cookies.personalisation', 'cookies.personalisationDesc']
-];
 
 function element(tag, text, cls) {
   const node = document.createElement(tag);
@@ -33,14 +27,6 @@ function button(text, action, cls) {
   node.type = 'button';
   node.addEventListener('click', action);
   return node;
-}
-
-function currentDraft() {
-  return draft || {
-    necessary: true,
-    analytics: !!consent?.analytics,
-    personalisation: !!consent?.personalisation
-  };
 }
 
 function createHost() {
@@ -92,7 +78,7 @@ function bindClose() {
   host.modal.addEventListener('close', () => {
     if (!prefsOpen) return;
     prefsOpen = false;
-    draft = null;
+
     restoreFocus();
   });
 }
@@ -150,45 +136,14 @@ function renderWelcome() {
 
 function renderPreferences() {
   const scene = ensureHost();
-  const values = { ...currentDraft(), necessary: true };
-  draft = values;
-
   if (!prefsOpen) rememberFocus();
   const content = scene.show(translate('cookies.title'));
   labelClose(scene.modal.querySelector('.close, #close'));
-
   const language = createLanguageToggle();
   content.append(language.element);
   content.append(element('p', translate('cookies.intro')));
-  for (const [key, nameKey, descKey] of CATEGORIES) {
-    const label = element('label');
-    const input = element('input');
-    input.type = 'checkbox';
-    input.dataset.cookieKey = key;
-    input.checked = !!values[key];
-    input.disabled = key === 'necessary';
-    input.addEventListener('change', () => {
-      draft = {
-        necessary: true,
-        analytics: key === 'analytics' ? input.checked : !!content.querySelector('[data-cookie-key="analytics"]')?.checked,
-        personalisation: key === 'personalisation' ? input.checked : !!content.querySelector('[data-cookie-key="personalisation"]')?.checked
-      };
-    });
-    label.append(input, element('span', `${translate(nameKey)} — ${translate(descKey)}`));
-    content.append(label);
-  }
-
   const actions = element('div', null, 'actions');
-  actions.append(
-    button(translate('cookies.essentialOnly'), () => save({ necessary: true, analytics: false, personalisation: false }), 'quiet'),
-    button(translate('cookies.save'), () => {
-      save({
-        necessary: true,
-        analytics: !!content.querySelector('[data-cookie-key="analytics"]')?.checked,
-        personalisation: !!content.querySelector('[data-cookie-key="personalisation"]')?.checked
-      });
-    }, 'primary')
-  );
+  actions.append(button(translate('cookies.save'), () => save({ necessary: true }), 'primary'));
   content.append(actions);
   prefsOpen = true;
   focusPreferences();
@@ -196,7 +151,7 @@ function renderPreferences() {
 
 function save(value) {
   consent = value;
-  draft = null;
+
   prefsOpen = false;
   try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
   if (host?.welcome) host.welcome.hidden = true;
@@ -228,20 +183,11 @@ function open() {
   ensureHost();
   bindLanguage();
   rememberFocus();
-  draft = {
-    necessary: true,
-    analytics: !!consent?.analytics,
-    personalisation: !!consent?.personalisation
-  };
   renderPreferences();
 }
 
-function accept(choice) {
-  save({
-    necessary: true,
-    analytics: choice === 'all',
-    personalisation: choice === 'all'
-  });
+function accept() {
+  save({ necessary: true });
 }
 
 function dismiss() {

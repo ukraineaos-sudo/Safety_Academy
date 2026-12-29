@@ -10,3 +10,5 @@
 #title{line-height:1.4;margin:0 0 8px}
 #materialLanguage{line-height:1.4;margin:0}
 @media(max-width:650px){header{align-items:flex-start}.player-header-tools{gap:8px}.modal-language-toggle button{padding:0 7px}}
+
+.select-label{max-width:100%}#moduleSelect{min-width:0;text-overflow:ellipsis}

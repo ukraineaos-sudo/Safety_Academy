@@ -2,8 +2,9 @@ import uk from './locales/uk.js';
 import en from './locales/en.js';
 const dictionaries = {uk,en};
 const ukKeyByValue = new Map(Object.entries(uk).map(([key,value]) => [value,key]));
+export const languageSwitchEnabled = false;
 let language = 'uk';
-try { const saved = localStorage.getItem('academy-language'); if (saved === 'uk' || saved === 'en') language = saved; } catch {}
+if (languageSwitchEnabled) try { const saved = localStorage.getItem('academy-language'); if (saved === 'uk' || saved === 'en') language = saved; } catch {}
 document.documentElement.lang = language;
 // RU: Возвращает перевод с резервом на украинский. EN: Returns a translation with Ukrainian fallback.
 export function translate(key) { return dictionaries[language][key] ?? uk[key] ?? key; }
@@ -37,6 +38,6 @@ export function setPageTitle(label) {
 }
 
 // RU: Сохраняет язык и уведомляет компоненты. EN: Saves the language and notifies components.
-export function setLanguage(value) { if (!dictionaries[value] || value === language) return; language=value; document.documentElement.lang=value; try { localStorage.setItem('academy-language',value); } catch {} setPageTitle(translate(document.documentElement.dataset.platformPage)); window.dispatchEvent(new Event('academy:language')); }
+export function setLanguage(value) { if (!languageSwitchEnabled || !dictionaries[value] || value === language) return; language=value; document.documentElement.lang=value; try { localStorage.setItem('academy-language',value); } catch {} setPageTitle(translate(document.documentElement.dataset.platformPage)); window.dispatchEvent(new Event('academy:language')); }
 
 if (document.documentElement.dataset.platformPage) setPageTitle(translate(document.documentElement.dataset.platformPage));

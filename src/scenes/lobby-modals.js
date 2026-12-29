@@ -10,6 +10,44 @@ import { getLanguage } from '../i18n/index.js';
 export function createLobbyModals({ show, button, el, wings, availability, route, notify, modal, modalTitle, closeButton }) {
   let active = null;
 
+  const contacts = [
+    [
+      "office@esosh.net",
+      "mailto:office@esosh.net"
+    ],
+    [
+      "+38 (050) 441-99-36",
+      "tel:+380504419936"
+    ],
+    [
+      "+38 (097) 172-20-78",
+      "tel:+380971722078"
+    ],
+    [
+      "www.esosh.net",
+      "https://www.esosh.net/"
+    ],
+    [
+      "Facebook",
+      "https://www.facebook.com/groups/esosh"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/esosh_ukraine/"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/company/esosh-the-european-society-of-occupational-safety-health/"
+    ],
+    [
+      "YouTube",
+      "https://www.youtube.com/@esosh7814"
+    ],
+    [
+      "Telegram",
+      "https://web.telegram.org/k/#@esosh_info"
+    ]
+  ];
   const INFO_SECTIONS = [
     ['about', 'Про платформу', 'lobby.info.aboutBody'],
     ['legal', 'Юридична інформація', 'lobby.info.legalBody'],
@@ -83,7 +121,32 @@ export function createLobbyModals({ show, button, el, wings, availability, route
       for (const [id, titleKey, bodyKey] of INFO_SECTIONS) {
         if (active.section && active.section !== id) continue;
         root.append(el('h3', translate(titleKey)));
-        root.append(el('p', translate(bodyKey)));
+        for (const paragraph of translate(bodyKey).split('\n\n')) {
+          const node = el('p', paragraph);
+          if (id === 'privacy' && paragraph.includes('https://vercel.com/legal/privacy-notice')) {
+            node.textContent = paragraph.split('https://vercel.com/legal/privacy-notice')[0];
+            const link = el('a', 'https://vercel.com/legal/privacy-notice');
+            link.href = 'https://vercel.com/legal/privacy-notice';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            node.append(link);
+          }
+          root.append(node);
+        }
+        if (id === 'contacts') {
+          const list = el('p');
+          for (const [label, href] of contacts) {
+            const link = el('a', label);
+            link.href = href;
+            if (href.startsWith('https:')) {
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+            }
+            if (list.childElementCount) list.append(' · ');
+            list.append(link);
+          }
+          root.append(list);
+        }
       }
       if (!active.section) root.append(button(translate('Налаштування cookies'), () => CookieManager.open()));
       return;

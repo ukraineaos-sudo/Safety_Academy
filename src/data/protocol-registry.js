@@ -12,7 +12,7 @@ export const protocols = [
   { id: 'protocol-03', order: 3,
     title: { uk: 'Психосоціальна безпека під час організації аварійно-відновлювальних робіт', en: 'Psychosocial safety in organising emergency restoration work' },
     doorTitle: { uk: 'Психосоціальна безпека', en: 'Psychosocial safety' },
-    document: null, learning: null, assessment: null }
+    document: { href: 'documents/index.html?protocol=protocol-03', src: 'documents/files/protocol-03.pdf', previews: Array.from({length:8}, (_,i)=>'documents/pages/protocol-03/p'+String(i+1).padStart(2,'0')+'.webp') }, learning: { href: 'learning/?protocol=protocol-03', config: 'learning/protocols/protocol-03.json' }, assessment: {href:'assessment/index.html?protocol=protocol-03', bank:'assessment/banks/protocol-03.json'} }
 ].sort((a, b) => a.order - b.order);
 
 // RU: Ищет протокол по стабильному ID или точному названию из оригинала.

@@ -23,7 +23,14 @@ function report(key, moduleTitle = '') { statusKey = key; statusModule = moduleT
 function hideRetry() { ui.retry.hidden = true; }
 function showRetry() { ui.retry.hidden = false; ui.retry.textContent = translate('player.retry'); }
 function prefersSaveData() { return !!navigator.connection?.saveData; }
+// RU: Выбирает локализованное название модуля для навигации.
+// EN: Selects the localised module title for navigation.
+function moduleTitle(module) {
+  return getLanguage() === 'en' && module.titleEn ? module.titleEn : module.title;
+}
 function renderPlayerText() {
+  for (const option of ui.moduleSelect.options) option.textContent = moduleTitle(config.modules[option.value]);
+  if (statusKey === 'player.loading') statusModule = moduleTitle(config.modules[activeIndex]);
   languageToggle.render();
   $('returnClass').textContent = translate('classroom.panelClose');
   $('returnClass').setAttribute('aria-label', translate('classroom.panelClose'));
@@ -106,7 +113,7 @@ async function activate(index, localTime=0, shouldPlay=false) {
   else { clearStandby(); candidate=createAdapter(index,ui.stage); }
   pending=candidate;
   activeIndex=index; lastFailedIndex=index; lastFailedTime=localTime; lastFailedPlay=shouldPlay;
-  report('player.loading', config.modules[index].title); syncControls();
+  report('player.loading', moduleTitle(config.modules[index])); syncControls();
   try {
     await candidate.ready;
     if (token!==generation) { candidate.dispose(); return; }
@@ -182,7 +189,7 @@ async function initialize() {
   if (!Array.isArray(config.modules) || !config.modules.length || config.modules.some(m=>!m.id||!m.src||!(m.durationHint>0))) throw new Error('player.configInvalid');
   durations=config.modules.map(m=>m.durationHint);
   for (const [index,module] of config.modules.entries()) {
-    const option=document.createElement('option'); option.value=index; option.textContent=module.title; ui.moduleSelect.append(option);
+    const option=document.createElement('option'); option.value=index; option.textContent=moduleTitle(module); ui.moduleSelect.append(option);
   }
   await activate(0);
 }

@@ -1,4 +1,4 @@
-import { translate, getLanguage, setLanguage } from '../i18n/index.js';
+import { translate, getLanguage, languageSwitchEnabled, setLanguage } from '../i18n/index.js';
 
 // RU: Создаёт общую шапку и навигационную цепочку.
 // EN: Creates the shared header and breadcrumb.
@@ -59,6 +59,7 @@ export function mountSiteHeader(container, scene) {
     container.querySelector('[data-action="directory"]').textContent = translate('Усі матеріали');
     container.querySelector('.lobby-header-actions').setAttribute('aria-label', translate('site.navLabel'));
     container.querySelector('.lobby-breadcrumb').setAttribute('aria-label', translate('site.breadcrumbLabel'));
+    if (!languageSwitchEnabled) container.querySelector('.language-preview').style.display = 'none';
     container.querySelector('.language-preview').setAttribute('aria-label', translate('site.languageLabel'));
     container.querySelectorAll('[data-language]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.language === getLanguage()));

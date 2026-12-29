@@ -1,5 +1,5 @@
 import {findProtocol} from '../src/data/protocol-registry.js';
-import {getLanguage,setLanguage,translate} from '../src/i18n/index.js';
+import {getLanguage,languageSwitchEnabled,setLanguage,translate} from '../src/i18n/index.js';
 import {loadBank} from './bank.js';
 import {AssessmentSession} from './session.js';
 import {calculateResults} from './results.js';
@@ -58,12 +58,13 @@ function render(){
  }
  intro.append(stats,el('h2',getLanguage()==='uk'?'Як проходить тестування?':'How does the assessment work?','intro-heading'));
  para(intro,getLanguage()==='uk'?'Відповідайте на запитання послідовно, обираючи один із чотирьох варіантів відповіді. Після кожної відповіді ви отримаєте пояснення, яке допоможе закріпити знання.':'Answer each question by choosing one of four options. After each answer, you will receive an explanation.');
- let note=el('p',getLanguage()==='uk'?'Тест призначений для самоперевірки знань.':'This test is intended for self assessment.','intro-note');intro.append(note);app.append(intro);
+ let note=el('p',getLanguage()==='uk'?'Тест призначений для самоперевірки знань. Результат не підтверджує професійну кваліфікацію, не є допуском до робіт та не передбачає видачі сертифіката.':'This test is intended for self assessment.','intro-note');intro.append(note);app.append(intro);
  intro.append(btn(t(1),()=>{session.reset();screen='question';render()},true));return
  }
  if(screen==='result'){
  const r=calculateResults(bank,session.answers);
- app.append(el('h1',t(4)+' · '+formatPercent(r.percent)));para(app,t(r.passed?13:14));
+ app.append(el('h1',t(4)+' · '+formatPercent(r.percent)));
+ para(app,getLanguage()==='uk'?'Тест призначений для самоперевірки знань. Результат не підтверджує професійну кваліфікацію, не є допуском до робіт та не передбачає видачі сертифіката.':'This test is for self-assessment. The result does not confirm professional qualifications, authorise work or provide a certificate.');para(app,t(r.passed?13:14));
  para(app,t(6)+': '+r.correct+' · '+t(7)+': '+r.incorrect);
  for(const m of r.modules)para(app,m.title+' — '+m.correct+'/'+m.total);
  app.append(el('h2',t(15)));
@@ -100,7 +101,7 @@ function render(){
   btn(fw().retry,()=>{session.retry();render();focusQuestion()}));
  app.append(actions,el('p',fw().first,'score-note'));
 }
-for(const lang of ['uk','en']){let b=btn(lang.toUpperCase(),()=>setLanguage(lang));document.getElementById('languages').append(b)}
+if(languageSwitchEnabled) for(const lang of ['uk','en']){let b=btn(lang.toUpperCase(),()=>setLanguage(lang));document.getElementById('languages').append(b)}
 window.addEventListener('academy:language',render);
 try{if(!protocol?.assessment)throw Error();bank=await loadBank(protocol);session=new AssessmentSession(bank)}catch{}
 render();

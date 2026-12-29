@@ -1,9 +1,10 @@
-import { getLanguage, setLanguage, translate } from './index.js';
+import { getLanguage, languageSwitchEnabled, setLanguage, translate } from './index.js';
 
 // RU: Компактный переключатель UK/EN для модальных окон.
 // EN: Compact UK/EN switcher for modal dialogs.
 export function createLanguageToggle() {
   const switcher = document.createElement('div');
+  if (!languageSwitchEnabled) switcher.style.display = 'none';
   switcher.className = 'modal-language-toggle';
   switcher.setAttribute('role', 'group');
 

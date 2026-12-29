@@ -1,0 +1,46 @@
+{
+  "modules": [
+    {
+      "id": "module-01",
+      "title": "Психосоціальні ризики та відповідальність",
+      "titleEn": "Psychosocial risks and responsibilities",
+      "src": "modules/protocol-03/Protocol03_M01_Industrial_V2_1.html",
+      "durationHint": 305.899683
+    },
+    {
+      "id": "module-02",
+      "title": "Перевірка готовності перед початком роботи",
+      "titleEn": "Readiness check before starting work",
+      "src": "modules/protocol-03/Protocol03_M02_Industrial_V1_2.html",
+      "durationHint": 282.527347
+    },
+    {
+      "id": "module-03",
+      "title": "Підтримувальна розмова та прийняття рішення",
+      "titleEn": "Supportive conversation and decision-making",
+      "src": "modules/protocol-03/Protocol03_M03_Industrial_V1_1.html",
+      "durationHint": 312.19229
+    },
+    {
+      "id": "module-04",
+      "title": "Контроль під час роботи та коригувальні заходи",
+      "titleEn": "Monitoring during work and corrective measures",
+      "src": "modules/protocol-03/Protocol03_M04_Industrial_V1_0.html",
+      "durationHint": 310.430476
+    },
+    {
+      "id": "module-05",
+      "title": "Дії після критичної події",
+      "titleEn": "Actions after a critical incident",
+      "src": "modules/protocol-03/Protocol03_M05_Industrial_V1_1.html",
+      "durationHint": 313.907664
+    },
+    {
+      "id": "module-06",
+      "title": "Практичне застосування контрольних форм",
+      "titleEn": "Practical use of checklists and forms",
+      "src": "modules/protocol-03/Protocol03_M06_Industrial_V1_0.html",
+      "durationHint": 342.389841
+    }
+  ]
+}
