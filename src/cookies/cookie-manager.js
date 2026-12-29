@@ -4,8 +4,16 @@ import { createLanguageToggle } from '../i18n/language-toggle.js';
 // RU: Единое хранение согласия и открытие настроек cookies для всех сцен.
 // EN: Shared consent storage and cookie preferences for every scene.
 const storageKey = 'proto-lobby-consent-v1';
-let consent = null;
-try { consent = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch {}
+// RU: Читает только запись выбора менеджера. EN: Reads only the manager preference record.
+function readConsent() {
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    return value && typeof value === 'object' && !Array.isArray(value) &&
+      (value.necessary === true || typeof value.analytics === 'boolean' || typeof value.personalisation === 'boolean' || typeof value.personalization === 'boolean')
+      ? { necessary: true } : null;
+  } catch { return null; }
+}
+let consent = readConsent();
 
 let host = null;
 let prefsOpen = false;
@@ -116,21 +124,44 @@ function labelClose(node) {
   node.title = label;
 }
 
+// RU: Показывает фактическое состояние хранилища и доступные категории.
+// EN: Shows the actual storage state and available categories.
+function categories() {
+  const list = element('div', null, 'cookie-categories');
+  const necessary = element('details', null, 'cookie-category');
+  const summary = element('summary');
+  summary.append(element('strong', translate('cookies.necessary')), element('span', translate('cookies.necessaryDesc'), 'cookie-status'));
+  necessary.append(summary);
+  const info = element('div', null, 'cookie-category-info');
+  info.append(
+    element('p', translate(readConsent() ? 'cookies.choiceSaved' : 'cookies.choiceEmpty')),
+    element('p', translate('cookies.localStorage')),
+    element('p', translate('cookies.sessionStorage')),
+    element('p', translate('cookies.noHttp'))
+  );
+  necessary.append(info);
+  list.append(necessary);
+  for (const key of ['analytics', 'personalisation', 'advertising']) {
+    const row = element('div', null, 'cookie-category cookie-unavailable');
+    row.append(element('strong', translate('cookies.' + key)), element('span', translate('cookies.unavailable'), 'cookie-status'));
+    list.append(row);
+  }
+  const privacy = element('a', translate('cookies.privacy'), 'cookie-privacy');
+  privacy.href = 'index.html#privacy';
+  list.append(privacy);
+  return list;
+}
+
 function renderWelcome() {
   const welcome = host?.welcome;
   if (!welcome) return;
-  const title = welcome.querySelector('h2');
-  const body = welcome.querySelector('p');
-  const essential = welcome.querySelector('[data-consent="essential"]');
-  const all = welcome.querySelector('[data-consent="all"]');
-  const detail = welcome.querySelector('[data-action="cookies"]');
-  const close = welcome.querySelector('.close');
-  if (title) title.textContent = translate('cookies.welcomeTitle');
-  if (body) body.textContent = translate('cookies.welcomeBody');
-  if (essential) essential.textContent = translate('cookies.essentialOnly');
-  if (all) all.textContent = translate('cookies.acceptAll');
-  if (detail) detail.textContent = translate('cookies.manage');
+  const close = button('×', dismiss, 'close');
   labelClose(close);
+  const actions = element('div', null, 'actions');
+  actions.append(button(translate('cookies.essentialOnly'), accept, 'primary'),
+    button(translate('cookies.manage'), open));
+  welcome.replaceChildren(close, element('h2', translate('cookies.welcomeTitle')),
+    element('p', translate('cookies.intro')), categories(), actions);
   welcome.setAttribute('aria-label', translate('cookies.welcomeTitle'));
 }
 
@@ -139,25 +170,42 @@ function renderPreferences() {
   if (!prefsOpen) rememberFocus();
   const content = scene.show(translate('cookies.title'));
   labelClose(scene.modal.querySelector('.close, #close'));
-  const language = createLanguageToggle();
-  content.append(language.element);
-  content.append(element('p', translate('cookies.intro')));
+  const panel = element('div', null, 'cookie-settings');
+  panel.append(element('p', translate('cookies.intro')), categories());
   const actions = element('div', null, 'actions');
-  actions.append(button(translate('cookies.save'), () => save({ necessary: true }), 'primary'));
-  content.append(actions);
+  if (readConsent()) {
+    actions.append(button(translate('cookies.reset'), resetConsent),
+      button(translate('cookies.close'), () => scene.modal.close(), 'primary'));
+  } else {
+    actions.append(button(translate('cookies.essentialOnly'), accept, 'primary'),
+      button(translate('cookies.close'), () => scene.modal.close()));
+  }
+  panel.append(actions);
+  content.append(panel);
   prefsOpen = true;
   focusPreferences();
 }
 
-function save(value) {
-  consent = value;
-
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify({ necessary: true })); } catch {}
+  consent = readConsent();
   prefsOpen = false;
-  try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
   if (host?.welcome) host.welcome.hidden = true;
   if (host?.modal?.open) host.modal.close();
   restoreFocus();
-  ensureHost().notify(translate('cookies.saved'));
+  if (consent) ensureHost().notify(translate('cookies.saved'));
+}
+
+function resetConsent() {
+  try { localStorage.removeItem(storageKey); } catch {}
+  consent = readConsent();
+  if (host.welcome && !consent) {
+    prefsOpen = false;
+    host.modal.close();
+    restoreFocus();
+    renderWelcome();
+    host.welcome.hidden = false;
+  } else renderPreferences();
 }
 
 function bindLanguage() {
@@ -175,7 +223,7 @@ function configure(sceneHost) {
   bindClose();
   bindLanguage();
   bindWelcomeKeys();
-  if (host.welcome && !consent) host.welcome.hidden = false;
+  if (host.welcome && !readConsent()) host.welcome.hidden = false;
   renderWelcome();
 }
 
@@ -187,7 +235,7 @@ function open() {
 }
 
 function accept() {
-  save({ necessary: true });
+  save();
 }
 
 function dismiss() {

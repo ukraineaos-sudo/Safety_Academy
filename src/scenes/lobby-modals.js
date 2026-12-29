@@ -134,18 +134,40 @@ export function createLobbyModals({ show, button, el, wings, availability, route
           root.append(node);
         }
         if (id === 'contacts') {
-          const list = el('p');
-          for (const [label, href] of contacts) {
-            const link = el('a', label);
+          root.append(el('h4', translate('lobby.info.organization'), 'contact-organization'));
+          const details = el('div', null, 'contact-details');
+          const socials = el('div', null, 'contact-socials');
+          const icons = [
+            '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+            '<path d="M7 3h3l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v3c0 2-2 4-4 4C10 20 4 14 3 7c0-2 2-4 4-4Z"/>',
+            '<path d="M7 3h3l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v3c0 2-2 4-4 4C10 20 4 14 3 7c0-2 2-4 4-4Z"/>',
+            '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+            '<path d="M14 21v-8h3l1-4h-4V7c0-1 1-2 3-2h1V2h-3c-4 0-6 2-6 6v1H6v4h3v8"/>',
+            '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.1"/>',
+            '<path d="M5 9v11M5 5h.1M10 20V9h4v2c3-4 6-2 6 2v7"/>',
+            '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+            '<path d="m2 11 20-8-4 18-6-6-4 3 1-6 9-6-11 7z"/>'
+          ];
+          contacts.forEach(([label, href], index) => {
+            const link = el('a', null, 'contact-link');
             link.href = href;
             if (href.startsWith('https:')) {
               link.target = '_blank';
               link.rel = 'noopener noreferrer';
             }
-            if (list.childElementCount) list.append(' · ');
-            list.append(link);
-          }
-          root.append(list);
+            const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            icon.setAttribute('viewBox', '0 0 24 24');
+            icon.setAttribute('fill', 'none');
+            icon.setAttribute('stroke', 'currentColor');
+            icon.setAttribute('stroke-width', '1.7');
+            icon.setAttribute('stroke-linecap', 'round');
+            icon.setAttribute('stroke-linejoin', 'round');
+            icon.setAttribute('aria-hidden', 'true');
+            icon.innerHTML = icons[index];
+            link.append(icon, el('span', label));
+            (index < 4 ? details : socials).append(link);
+          });
+          root.append(details, socials);
         }
       }
       if (!active.section) root.append(button(translate('Налаштування cookies'), () => CookieManager.open()));

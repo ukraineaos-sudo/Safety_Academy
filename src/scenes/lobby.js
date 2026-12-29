@@ -209,3 +209,10 @@ if (pendingAction) {
   else if (kind === 'wing') lobbyModals.openWing(value);
   else if (kind === 'action') action(value, section || null);
 }
+
+// RU: Открывает политику по ссылке из настроек. EN: Opens the privacy policy from preferences.
+function openPrivacyFromHash() {
+  if (location.hash === '#privacy') lobbyModals.openInfo('privacy');
+}
+window.addEventListener('hashchange', openPrivacyFromHash);
+openPrivacyFromHash();

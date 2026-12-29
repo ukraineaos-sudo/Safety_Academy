@@ -36,7 +36,7 @@ export function createLobbyMaterialCatalog({wings,availability,show,button,notif
     const filtered = materials.filter(material => {
       const text = [material.title.uk,material.title.en,material.category.uk,material.category.en]
         .join(' ').toLocaleLowerCase().normalize('NFC');
-      return terms.every(term => text.includes(term));
+      return isReady(material) && terms.every(term => text.includes(term));
     });
 
     view.count.textContent = translate('lobby.search.count').replace('{count}',String(filtered.length));
@@ -78,7 +78,7 @@ export function createLobbyMaterialCatalog({wings,availability,show,button,notif
     view.root.append(createLanguageSwitcher());
     const total = document.createElement('p');
     total.className = 'note';
-    total.textContent = translate('lobby.catalog.total').replace('{count}',String(materials.length));
+    total.textContent = translate('lobby.catalog.total').replace('{count}',String(materials.filter(isReady).length));
     view.root.append(total);
 
     for (const wing of wings) {
@@ -86,7 +86,8 @@ export function createLobbyMaterialCatalog({wings,availability,show,button,notif
       group.className = 'catalog-group';
       const heading = document.createElement('h3');
       heading.textContent = translateFromUkrainian(wing.title);
-      const wingMaterials = materials.filter(item => item.wing.id === wing.id);
+      const wingMaterials = materials.filter(item => item.wing.id === wing.id && isReady(item));
+      if (!wingMaterials.length) continue;
       const readyCount = wingMaterials.filter(isReady).length;
       const count = document.createElement('p');
       count.className = 'note';

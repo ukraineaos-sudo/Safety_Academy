@@ -20,3 +20,20 @@
 .cookie-manager-modal .modal-language-toggle{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 0 10px;color:#53677c;font-size:12px}
 .cookie-manager-modal .modal-language-toggle button{padding:4px 8px;font-size:11px;border-radius:4px}
 .cookie-manager-modal .modal-language-toggle button[aria-pressed="true"]{background:#24568b;color:#fff;border-color:#24568b}
+
+/* Shared categories in the welcome notice and settings dialog. */
+.cookie-categories{display:grid;gap:7px;margin:12px 0;min-width:0}
+.cookie-category{border:1px solid #b4c5d6;border-radius:8px;background:#f1f5f9;min-width:0}
+.cookie-category summary,.cookie-unavailable{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.cookie-category summary{cursor:pointer;list-style:none;min-height:44px}
+.cookie-category summary::-webkit-details-marker{display:none}
+.cookie-category summary::after{content:'⌄';font-size:18px;line-height:1;color:#356b9c}
+.cookie-category[open] summary::after{transform:rotate(180deg)}
+.cookie-category summary:focus-visible,.cookie-privacy:focus-visible{outline:3px solid #4289c2;outline-offset:2px}
+.cookie-status{font-size:12px;color:#53677c;margin-left:auto;text-align:right}
+.cookie-category-info{padding:0 12px 10px;overflow-wrap:anywhere}
+.cookie-category-info p,.cookies .cookie-category-info p{font-size:13px;line-height:1.5;margin:8px 0;color:#43576b}
+.cookie-privacy{color:#24568b;justify-self:start;padding:4px 0;text-decoration:underline}
+.cookies{max-height:86dvh;overflow:auto}
+.cookies .close{margin-left:8px}
+.cookie-settings .actions{margin-top:14px}
